@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Adgeminco brand palette */
+  --color-brand-navy: #001e60;
+  --color-brand-blue: #45b4e8;
+  --color-brand-gray-light: #b0b8c1;
+  --color-brand-gray-border: #d9d9d9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-alegreya-sans-sc);
+  --font-calibri: Calibri, "Segoe UI", Candara, Optima, sans-serif;
+  --font-calibri-light: "Calibri Light", Calibri, "Segoe UI Light", "Segoe UI",
+    sans-serif;
+
+  --color-brand-navy: var(--color-brand-navy);
+  --color-brand-blue: var(--color-brand-blue);
+  --color-brand-gray-light: var(--color-brand-gray-light);
+  --color-brand-gray-border: var(--color-brand-gray-border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-alegreya-sans-sc), Arial, Helvetica, sans-serif;
+}
+
+/* Subtle entrance animation, replayed each time a panel's content changes. */
+@keyframes panel-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-in {
+  animation: panel-fade-in 0.35s ease-out both;
+}
+
+/* Quicker, more restrained variant for text over the purpose banner. */
+@keyframes purpose-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-purpose-in {
+  animation: purpose-fade-in 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-in,
+  .animate-purpose-in {
+    animation: none;
+  }
+}

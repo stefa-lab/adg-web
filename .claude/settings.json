@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node -v)",
+      "PowerShell(npm -v)",
+      "PowerShell(Get-Command node -ErrorAction SilentlyContinue; Get-Command npm -ErrorAction SilentlyContinue; Test-Path \"C:\\\\Program Files\\\\nodejs\\\\node.exe\"; Test-Path \"$env:APPDATA\\\\npm\"; Test-Path \"$env:LOCALAPPDATA\\\\Programs\\\\nodejs\\\\node.exe\")",
+      "PowerShell(Get-Command winget -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command docker -ErrorAction SilentlyContinue)",
+      "PowerShell(docker version --format '{{.Server.Version}}' 2>&1)",
+      "PowerShell(docker run --rm -v \"C:\\\\Users\\\\ASUS\\\\Documents\\\\ADG WEB:/app\" -w /app node:20 node -v)",
+      "PowerShell(docker run --rm -v \"C:\\\\Users\\\\ASUS\\\\Documents\\\\ADG WEB:/app\" -w /app node:20 npm install next-intl)",
+      "PowerShell(docker run --rm -v \"C:\\\\Users\\\\ASUS\\\\Documents\\\\ADG WEB:/app\" -w /app node:20 npm run build)",
+      "PowerShell(docker rm -f adgeminco-dev 2>$null)",
+      "PowerShell(docker run -d --name adgeminco-dev -p 3000:3000 -v \"C:\\\\Users\\\\ASUS\\\\Documents\\\\ADG WEB:/app\" -w /app node:20 npm run dev)",
+      "PowerShell(Start-Sleep -Seconds 6; docker logs adgeminco-dev --tail 40; Write-Output \"---curl---\"; try { \\(Invoke-WebRequest -Uri \"http://localhost:3000/es\" -UseBasicParsing -TimeoutSec 15\\).StatusCode } catch { $_.Exception.Message })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/es\" -UseBasicParsing -TimeoutSec 20; \"Status: $\\($r.StatusCode\\)\"; $r.Content.Substring\\(0, [Math]::Min\\(500,$r.Content.Length\\)\\) } catch { $_.Exception.Message })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/es\" -UseBasicParsing -TimeoutSec 60; \"Status: $\\($r.StatusCode\\)\"; $r.Content.Length } catch { $_.Exception.Message })",
+      "Bash(docker rm *)",
+      "Bash(docker volume *)",
+      "PowerShell(docker run --rm -v \"C:\\\\Users\\\\ASUS\\\\Documents\\\\ADG WEB:/app\" -v adgeminco_node_modules:/app/node_modules -v adgeminco_next_cache:/app/.next -w /app node:20 npm install)",
+      "PowerShell(docker run -d --name adgeminco-dev -p 3000:3000 -v \"C:\\\\Users\\\\ASUS\\\\Documents\\\\ADG WEB:/app\" -v adgeminco_node_modules:/app/node_modules -v adgeminco_next_cache:/app/.next -w /app node:20 npm run dev)",
+      "Bash(docker restart *)",
+      "PowerShell(docker run --rm -v \"C:\\\\Users\\\\ASUS\\\\Documents\\\\ADG WEB:/app\" -w /app node:20 sh -c \"npm install --no-save sharp >/dev/null 2>&1 && node scripts/optimize-hero.js\")",
+      "PowerShell(docker run --rm -v \"C:\\\\Users\\\\ASUS\\\\Documents\\\\ADG WEB:/app\" -w /app node:20 sh -c \"npm install --no-save sharp >/dev/null 2>&1 && node scripts/trim-logos.js\")"
+    ]
+  }
+}

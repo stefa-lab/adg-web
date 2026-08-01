@@ -1,0 +1,311 @@
+{
+  "topbar": {
+    "phone": "Suppliers",
+    "office": "Official Portal",
+    "langLabel": "Switch language"
+  },
+  "nav": {
+    "home": { "title": "Home", "subtitle": "Main page" },
+    "about": { "title": "Adgeminco", "subtitle": "About us" },
+    "services": { "title": "Services", "subtitle": "What we do" },
+    "talent": { "title": "Talent", "subtitle": "Applications" },
+    "suppliers": { "title": "Suppliers", "subtitle": "Forms" },
+    "ethics": { "title": "Ethics Channel", "subtitle": "Report a concern" },
+    "contact": { "title": "Contact", "subtitle": "Get in touch" }
+  },
+  "hero": {
+    "overline": "Specialists in",
+    "title": "Mining Management",
+    "cta": "Learn more",
+    "projects": [
+      { "name": "Minera Yanaquihua", "location": "Arequipa" },
+      { "name": "Minera Orex", "location": "Arequipa" },
+      { "name": "Minera Chalhuane", "location": "Arequipa" },
+      { "name": "Minera Soledad", "location": "Arequipa", "featured": true },
+      { "name": "Proyecto Alicia", "location": "Apurímac" }
+    ]
+  },
+  "whyChooseUs": {
+    "titlePrefix": "Why choose",
+    "titleHighlight": "Adgeminco",
+    "steps": [
+      {
+        "label": "Mining operations",
+        "paragraphs": [
+          "We bring a comprehensive vision that spans from technical feasibility to social license, ensuring every corporate decision is backed by solid technical criteria.",
+          "We currently work with our main clients: Minera Yanaquihua, Minera Orex, Minera Chalhuane, Minera Soledad and Proyecto Alicia."
+        ]
+      },
+      {
+        "label": "Management excellence",
+        "paragraphs": [
+          "Adgeminco's essence is to give shape, direction and order to a mining ecosystem that grows together, allowing each company to focus on what it does best."
+        ]
+      },
+      {
+        "label": "Track record over time",
+        "paragraphs": [
+          "Adgeminco has chosen to honor the trust built with every partner, supplier and collaborator.",
+          "Our identity remains steady, our commitments hold over time, and the way we work doesn't change according to circumstances."
+        ]
+      }
+    ]
+  },
+  "backOffice": {
+    "description": "Adgeminco manages the back office for a group of mining companies, taking on administration and management processes.",
+    "suppliers": {
+      "title": "Suppliers",
+      "body": "We value every supplier that is part of our operation."
+    },
+    "clients": {
+      "title": "Clients",
+      "body": "We provide the administrative structure that sustains daily mining operations."
+    }
+  },
+  "ourPurpose": {
+    "overline": "Our purpose",
+    "titleLines": [
+      "Working with responsibility",
+      "and innovation to create",
+      "shared value"
+    ]
+  },
+  "services": {
+    "overline": "Services",
+    "title": "Adgeminco",
+    "items": {
+      "gestion-minera": {
+        "label": "Mining Management",
+        "headline": "Mine operation, sustained with control and efficiency",
+        "description": "Execution and support of mining operational activities with qualified personnel, safety, control and efficiency to ensure continuity and productivity."
+      },
+      "contratistas-mineros": {
+        "label": "Mining Contractors",
+        "headline": "From exploration to processing, we execute every phase",
+        "description": "We execute the key phases of mining operations: exploration, development, extraction and processing, from earthmoving to mineral extraction."
+      },
+      "alquiler-camionetas": {
+        "label": "Truck Rental",
+        "headline": "Punctual mobility for every operation",
+        "description": "We provide pickup trucks for transporting personnel and equipment, ensuring punctuality and safety on every trip inside and outside the operation."
+      },
+      "metalmecanica": {
+        "label": "Metal Fabrication",
+        "headline": "Maintenance that extends the life of your assets",
+        "description": "Preventive and corrective maintenance, repair and manufacturing of components to reduce downtime, extend asset service life and sustain the operation."
+      },
+      "alquiler-equipos": {
+        "label": "Equipment Rental",
+        "headline": "Machinery ready, whenever the operation demands it",
+        "description": "We offer mining equipment in optimal working condition, backing the operational continuity of each project with agile solutions."
+      },
+      "infraestructura": {
+        "label": "Infrastructure",
+        "headline": "Solid foundations to keep the mine running",
+        "description": "Adgeminco develops and supports the infrastructure that sustains mining operations, helping every project keep running."
+      }
+    }
+  },
+  "pages": {
+    "about": {
+      "title": "About Us",
+      "subtitle": "Adgeminco",
+      "bannerOverline": "Specialists",
+      "bannerTitle": "Mining Management",
+      "bannerBadge": "Adgeminco",
+      "whoWeAre": {
+        "titleTop": "Who",
+        "titleBottom": "We Are",
+        "paragraphs": [
+          "Adgeminco is a company specialized in the management and back office of mining companies.",
+          "We provide comprehensive support for the operational, logistical and administrative management of each group company, allowing them to focus on their core operations while we sustain the processes that make them possible."
+        ]
+      },
+      "mission": {
+        "title": "Mission",
+        "body": "To provide a quality service to the mining industry, based on trust, transparency and the comprehensive development of our stakeholders."
+      },
+      "vision": {
+        "title": "Vision",
+        "body": "To be recognized nationally for the quality of our services and business excellence."
+      },
+      "belief": {
+        "overline": "We believe that",
+        "titleLines": [
+          "Good management is a way",
+          "of caring for the people",
+          "behind every operation"
+        ]
+      },
+      "values": {
+        "titleTop": "Values",
+        "titleBottom": "Adgeminco",
+        "items": [
+          {
+            "title": "People first",
+            "paragraphs": [
+              "We put people at the center of everything we do.",
+              "We promote their wellbeing, development and safety, recognizing that our purpose is only possible thanks to them."
+            ]
+          },
+          {
+            "title": "We act with integrity",
+            "paragraphs": [
+              "We speak sincerely and act honestly in every circumstance.",
+              "We keep our commitments and make consistency between what we say and what we do a fundamental principle."
+            ]
+          },
+          {
+            "title": "We work with perseverance",
+            "paragraphs": [
+              "We have learned to move forward, even in the most adverse circumstances.",
+              "We know that together and with effort, we can achieve whatever we set out to do."
+            ]
+          },
+          {
+            "title": "We pursue excellence",
+            "paragraphs": [
+              "We believe progress is built through daily effort to do things well.",
+              "We learn from our mistakes and work continuously to improve our processes, results and way of working."
+            ]
+          },
+          {
+            "title": "We practice sustainable mining",
+            "paragraphs": [
+              "Today we build the future we want for our children.",
+              "We create shared value by caring for relationships with communities and protecting the environment, ensuring responsible and sustainable mining over time."
+            ]
+          }
+        ]
+      }
+    },
+    "services": {
+      "title": "What we do",
+      "subtitle": "Services",
+      "bannerOverline": "Specialists",
+      "bannerTitle": "Mining Management",
+      "bannerBadge": "Services",
+      "operations": {
+        "titleTop": "Operations",
+        "titleBottom": "and projects",
+        "description": "We bring a comprehensive vision spanning from technical feasibility to social license, ensuring that every corporate decision strengthens the core business of the mining unit.",
+        "items": [
+          {
+            "name": "Minera Yanaquihua",
+            "district": "Yanaquihua District",
+            "body": "Minera Yanaquihua is a Peruvian company dedicated to the responsible mining of gold, with operations in the district of Yanaquihua (Arequipa). Its production management combines its own operations with ore collection, actively promoting the formalization of the region's artisanal miners.\n\nSustainability and socioeconomic development are central to the company. By integrating environmental preservation and harmonious coexistence, it seeks to generate sustainable growth that brings tangible benefits to neighboring communities such as Alpacay, operating under the high standards of the Responsible Jewellery Council."
+          },
+          {
+            "name": "Minera Orex",
+            "district": "San Juan de Chorunga",
+            "body": "Minera Orex is a company focused on the responsible production of gold, with operations in the Chorunga Valley (Arequipa). Its semi-mechanized management prioritizes high standards of safety, transparency and continuous improvement across all its exploration and extraction work.\n\nSustainability is central to the company's operations. By inseparably integrating the economic, environmental and social pillars, it seeks to generate profitability while operating in full harmony with its surroundings and delivering tangible benefits to neighboring communities."
+          },
+          {
+            "name": "Minera Chalhuane",
+            "district": "Andaray District",
+            "body": "Our values are the foundation of every decision we make and every relationship we build."
+          },
+          {
+            "name": "Minera Soledad",
+            "district": "Ispacas",
+            "body": "Our values are the foundation of every decision we make and every relationship we build."
+          },
+          {
+            "name": "Proyecto Alicia",
+            "district": "Sañayca District",
+            "body": "Minera Alicia is an open-pit operation focused on the responsible extraction and production of iron, with facilities strategically located in the district of Sañayca (Apurímac). Its operational management uses modern technology to maximize the deposit's efficiency, prioritizing rigorous standards of industrial safety, environmental mitigation and continuous improvement across all production phases.\n\nSustainability and regional socioeconomic development are central to the company. By inseparably integrating responsible management of natural resources and harmonious coexistence, it seeks to generate sustainable growth that boosts the local economy and delivers tangible benefits to the comprehensive development of neighboring communities."
+          }
+        ]
+      },
+      "body": "Placeholder content: the mining management services offered by Adgeminco (operations, administration, safety, sustainability, and more) will be described here."
+    },
+    "talent": {
+      "title": "Applications",
+      "subtitle": "Talent",
+      "bannerOverline": "Specialists",
+      "bannerTitle": "Mining Management",
+      "bannerBadge": "Talent",
+      "body": "Placeholder content: current job openings and the form or link to apply to Adgeminco will go here."
+    },
+    "suppliers": {
+      "title": "Forms",
+      "subtitle": "Suppliers",
+      "bannerOverline": "Specialists",
+      "bannerTitle": "Mining Management",
+      "bannerBadge": "Suppliers",
+      "body": "Placeholder content: forms and requirements for suppliers who want to work with Adgeminco will go here."
+    },
+    "ethics": {
+      "title": "Report a concern",
+      "subtitle": "Ethics Channel",
+      "bannerOverline": "Specialists",
+      "bannerTitle": "Mining Management",
+      "bannerBadge": "Ethics Channel",
+      "introTitleTop": "Ethical",
+      "introTitleBottom": "practices",
+      "introText": "To validate your complaint or suggestion you must provide some information that allows us to reach you and respond; this information is CONFIDENTIAL.",
+      "formTitle": "You wish to submit",
+      "formNote": "We want our channel to be known and used by every team member, with follow-up processes and quick responses to the queries and reports we receive.",
+      "selectPlaceholder": "Select",
+      "selectOptions": ["Suggestion", "Complaint", "Report"],
+      "fieldName": "First and Last Name (optional)",
+      "fieldPhone": "Phone / Mobile",
+      "fieldEmail": "Email",
+      "fieldOrganization": "Association, community, company or area you belong to",
+      "fieldReason": "Reason for the suggestion, complaint or report: (Describe which action or omission of the service your suggestion, complaint or report refers to)",
+      "submit": "Send message",
+      "body": "Placeholder content: the ethics reporting channel, along with the corresponding form or contact channels, will go here."
+    },
+    "contact": {
+      "title": "Get in touch",
+      "subtitle": "Contact",
+      "bannerOverline": "Specialists",
+      "bannerTitle": "Mining Management",
+      "bannerBadge": "Contact",
+      "infoTitle": "Contact us",
+      "officeLabel": "Office",
+      "officeValue": "C. Fermín Tanguis 145, La Victoria 15034, Lima – Perú",
+      "mailLabel": "Mail",
+      "mailValue": "adgeminco@outlook.com",
+      "phoneLabel": "Phone",
+      "phoneValue": "+51 123 456 789",
+      "formTitle": "Send us a message",
+      "fieldName": "First and Last Name",
+      "fieldEmail": "Email",
+      "fieldPhone": "Phone",
+      "fieldSubject": "Subject",
+      "fieldMessage": "Message",
+      "submit": "Send message",
+      "mapTitle": "Find us on Google Maps",
+      "mapDescription": "Our offices are located at C. Fermín Tanguis 145, La Victoria 15034, Lima – Perú",
+      "body": "Placeholder content: contact details, offices and a form to reach Adgeminco will go here."
+    }
+  },
+  "stats": {
+    "items": [
+      { "value": "30", "lines": ["Years of", "experience"] },
+      { "value": "5", "lines": ["Mining companies", "managed"] },
+      { "value": "4000", "lines": ["Field", "collaborators"] },
+      { "value": "3", "lines": ["Regions with", "operations"] }
+    ],
+    "mapAlt": "Map of Peru showing the regions where Adgeminco operates"
+  },
+  "footer": {
+    "description": "ADGEMINCO is an integrated mining services company providing specialized technical capabilities for the efficient, safe and continuous execution of mining operations.",
+    "menuTitle": "Menu",
+    "officeTitle": "Office",
+    "officeLines": [
+      "Administrative office in the",
+      "district of La Victoria. Lima - Peru"
+    ],
+    "phoneTitle": "Phone",
+    "phoneLabel": "Main Office",
+    "phoneNumber": "+51 123 456 789",
+    "writeTitle": "Write to us",
+    "writeText": "Your feedback matters to us, we invite you to share it.",
+    "writePlaceholder": "Write your comments",
+    "terms": "Terms & Conditions",
+    "privacy": "Privacy Policy",
+    "rights": "All rights reserved."
+  }
+}
