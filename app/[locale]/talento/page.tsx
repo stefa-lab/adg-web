@@ -1,5 +1,8 @@
 import { useTranslations } from "next-intl";
 import { PageBanner } from "@/components/page-banner";
+import { TalentContent } from "@/components/talent-content";
+import { TalentJobs } from "@/components/talent-jobs";
+import { AREAS, LOCATIONS, UNITS, getJobs } from "@/lib/jobs";
 
 export default function TalentPage() {
   const t = useTranslations("pages.talent");
@@ -12,11 +15,13 @@ export default function TalentPage() {
         title={t("bannerTitle")}
         badge={t("bannerBadge")}
       />
-      <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
-        <p className="font-calibri text-[18px] leading-relaxed text-brand-navy">
-          {t("body")}
-        </p>
-      </div>
+      <TalentContent />
+      <TalentJobs
+        jobs={getJobs()}
+        areas={AREAS}
+        locations={LOCATIONS}
+        units={UNITS}
+      />
     </>
   );
 }

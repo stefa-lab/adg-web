@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useInView } from "@/hooks/use-in-view";
 
@@ -38,7 +39,9 @@ export function ServicesSection() {
         </div>
 
         {/* Two-column layout */}
-        <div className="grid gap-10 sm:grid-cols-[1fr_1fr] sm:items-start">
+        {/* Side by side only from lg: below that each half is too narrow for
+            the 23px labels and the image + paragraph panel. */}
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
           {/* Left: service list */}
           <div className="flex flex-col">
             {SERVICE_KEYS.map((key, i) => {
@@ -54,12 +57,11 @@ export function ServicesSection() {
                   style={{ animationDelay: `${0.06 + i * 0.06}s` }}
                 >
                   <span
-                    className={`uppercase tracking-normal transition-all duration-300 ${
+                    className={`text-[18px] uppercase tracking-normal transition-all duration-300 min-[420px]:text-[23px] ${
                       isActive
                         ? "font-sans font-extrabold text-[#2F6FB8]"
                         : "font-calibri font-bold text-brand-navy"
                     }`}
-                    style={{ fontSize: "23px" }}
                   >
                     {t(`items.${key}.label`)}
                   </span>
@@ -109,11 +111,13 @@ export function ServicesSection() {
               >
                 {t(`items.${activeKey}.headline`)}
               </h3>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={`/images/icons/services/${activeKey}.png`}
                 alt=""
                 aria-hidden
+                width={64}
+                height={64}
+                quality={90}
                 className={`h-8 w-8 shrink-0 object-contain ${
                   ICON_SCALES[activeKey] ?? ""
                 }`}
@@ -121,11 +125,14 @@ export function ServicesSection() {
             </div>
 
             {/* Content */}
-            <div className="mt-2 grid grid-cols-[2fr_3fr] gap-5 bg-[#F2F4FA] p-5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <div className="mt-2 grid grid-cols-1 gap-5 bg-[#F2F4FA] p-5 min-[420px]:grid-cols-[2fr_3fr]">
+              <Image
                 src={`/images/home/services/${activeKey}.jpg`}
                 alt={t(`items.${activeKey}.label`)}
+                width={2000}
+                height={2000}
+                sizes="(max-width: 1024px) 40vw, 250px"
+                quality={80}
                 className="aspect-square w-full bg-brand-navy object-cover"
               />
               <p className="font-calibri text-[18px] leading-tight text-brand-navy">

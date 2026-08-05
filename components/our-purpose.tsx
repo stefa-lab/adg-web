@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useInView } from "@/hooks/use-in-view";
 
@@ -12,11 +13,19 @@ export function OurPurpose() {
       ref={ref}
       className="relative min-h-[320px] overflow-hidden sm:min-h-[380px]"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src="/images/home/purpose-cover.jpg"
         alt=""
-        className="absolute inset-0 h-full w-full object-cover"
+        aria-hidden
+        fill
+        sizes="100vw"
+        quality={80}
+        className="object-cover"
+      />
+      {/* On mobile the text sits on top of the photo instead of beside it,
+          so it needs a scrim to stay legible. */}
+      <div
+        className="absolute inset-0 bg-brand-navy/45 sm:hidden"
         aria-hidden
       />
       <div className="absolute inset-0 z-10 flex flex-col justify-center px-6 sm:ml-[57%] sm:px-6">

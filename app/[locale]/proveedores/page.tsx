@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { PageBanner } from "@/components/page-banner";
+import { SuppliersContent } from "@/components/suppliers-content";
 
 export default function SuppliersPage() {
   const t = useTranslations("pages.suppliers");
@@ -12,11 +13,7 @@ export default function SuppliersPage() {
         title={t("bannerTitle")}
         badge={t("bannerBadge")}
       />
-      <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
-        <p className="font-calibri text-[18px] leading-relaxed text-brand-navy">
-          {t("body")}
-        </p>
-      </div>
+      <SuppliersContent />
     </>
   );
 }

@@ -17,7 +17,7 @@ export function EthicsContent() {
     <>
       {/* Intro */}
       <section ref={intro.ref} className="bg-[#F2F4FA] px-6 py-16 sm:py-20">
-        <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-2 sm:items-center sm:gap-16">
+        <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center md:gap-16">
           <h2
             className={`font-calibri text-3xl leading-none text-brand-navy sm:text-4xl ${
               intro.inView ? "animate-purpose-in" : "opacity-0"
@@ -39,7 +39,7 @@ export function EthicsContent() {
 
       {/* Form */}
       <section ref={form.ref} className="bg-white px-6 py-16 sm:py-20">
-        <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-2 sm:items-start sm:gap-16">
+        <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-start md:gap-16">
           <div className={form.inView ? "animate-panel-in" : "opacity-0"}>
             <h2 className="font-calibri text-[25px] font-bold text-brand-navy">
               {t("formTitle")}

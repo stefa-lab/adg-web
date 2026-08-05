@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { useInView } from "@/hooks/use-in-view";
 
 export function BackOffice() {
@@ -18,7 +20,7 @@ export function BackOffice() {
           {t("description")}
         </p>
 
-        <div className="grid grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 gap-8 min-[520px]:grid-cols-2">
           <div
             className={`group relative flex aspect-square flex-col overflow-hidden bg-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#2F6FB8] ${
               inView ? "animate-panel-in" : "opacity-0"
@@ -28,13 +30,17 @@ export function BackOffice() {
               animationDelay: "0.14s",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/home/proveedores-card.jpg"
-              alt={t("suppliers.title")}
-              className="h-2/5 w-full object-cover"
-            />
-            <div className="px-6 pt-4 pb-6">
+            <div className="relative h-2/5 w-full">
+              <Image
+                src="/images/home/proveedores-card.jpg"
+                alt={t("suppliers.title")}
+                fill
+                sizes="(max-width: 520px) 100vw, 25vw"
+                quality={80}
+                className="object-cover"
+              />
+            </div>
+            <div className="px-4 pt-4 pb-6 sm:px-6">
               <h3 className="font-bold uppercase text-brand-navy transition-colors duration-300 group-hover:text-white" style={{ fontSize: '15px' }}>
                 {t("suppliers.title")}
               </h3>
@@ -42,10 +48,10 @@ export function BackOffice() {
                 {t("suppliers.body")}
               </p>
             </div>
-            <button
-              type="button"
+            <Link
+              href="/proveedores"
               aria-label={t("suppliers.title")}
-              className="absolute bottom-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-[#2F6FB8] text-white shadow-md transition-colors duration-300 group-hover:bg-white group-hover:text-[#2F6FB8]"
+              className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#2F6FB8] text-white shadow-md transition-colors duration-300 group-hover:bg-white group-hover:text-[#2F6FB8] lg:h-7 lg:w-7"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -58,7 +64,7 @@ export function BackOffice() {
               >
                 <path d="M9 6l6 6-6 6" />
               </svg>
-            </button>
+            </Link>
           </div>
 
           <div
@@ -70,13 +76,17 @@ export function BackOffice() {
               animationDelay: "0.28s",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/home/clientes-card.jpg"
-              alt={t("clients.title")}
-              className="h-2/5 w-full object-cover"
-            />
-            <div className="px-6 pt-4 pb-6">
+            <div className="relative h-2/5 w-full">
+              <Image
+                src="/images/home/clientes-card.jpg"
+                alt={t("clients.title")}
+                fill
+                sizes="(max-width: 520px) 100vw, 25vw"
+                quality={80}
+                className="object-cover"
+              />
+            </div>
+            <div className="px-4 pt-4 pb-6 sm:px-6">
               <h3 className="font-bold uppercase text-brand-navy transition-colors duration-300 group-hover:text-white" style={{ fontSize: '15px' }}>
                 {t("clients.title")}
               </h3>
@@ -84,10 +94,10 @@ export function BackOffice() {
                 {t("clients.body")}
               </p>
             </div>
-            <button
-              type="button"
+            <Link
+              href="/soluciones/operaciones-y-proyectos"
               aria-label={t("clients.title")}
-              className="absolute bottom-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-[#2F6FB8] text-white shadow-md transition-colors duration-300 group-hover:bg-white group-hover:text-[#2F6FB8]"
+              className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#2F6FB8] text-white shadow-md transition-colors duration-300 group-hover:bg-white group-hover:text-[#2F6FB8] lg:h-7 lg:w-7"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -100,7 +110,7 @@ export function BackOffice() {
               >
                 <path d="M9 6l6 6-6 6" />
               </svg>
-            </button>
+            </Link>
           </div>
         </div>
       </div>
