@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useInView } from "@/hooks/use-in-view";
 
@@ -20,7 +21,7 @@ export function AboutContent() {
         ref={whoWeAre.ref}
         className="bg-white px-6 py-16 sm:py-20"
       >
-        <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-2 sm:items-center">
+        <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center">
           <h2
             className={`font-calibri text-3xl leading-none text-brand-navy sm:text-4xl ${
               whoWeAre.inView ? "animate-purpose-in" : "opacity-0"
@@ -54,7 +55,7 @@ export function AboutContent() {
           {/* Misión */}
           <div
             ref={mission.ref}
-            className="grid items-center gap-10 sm:grid-cols-2 sm:gap-16"
+            className="grid items-center gap-10 md:grid-cols-2 md:gap-16"
           >
             <div
               className={
@@ -69,16 +70,18 @@ export function AboutContent() {
               </p>
             </div>
             <div
-              className={`overflow-hidden ${
+              className={`relative h-[300px] overflow-hidden sm:h-[340px] ${
                 mission.inView ? "animate-panel-in" : "opacity-0"
               }`}
               style={{ boxShadow: PHOTO_SHADOW, animationDelay: "0.14s" }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/images/about/mission.jpg"
                 alt={t("mission.title")}
-                className="h-[300px] w-full object-cover sm:h-[340px]"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={80}
+                className="object-cover"
               />
             </div>
           </div>
@@ -86,23 +89,25 @@ export function AboutContent() {
           {/* Visión */}
           <div
             ref={vision.ref}
-            className="grid items-center gap-10 sm:grid-cols-2 sm:gap-16"
+            className="grid items-center gap-10 md:grid-cols-2 md:gap-16"
           >
             <div
-              className={`order-2 overflow-hidden sm:order-1 ${
+              className={`relative order-2 h-[300px] overflow-hidden sm:h-[340px] md:order-1 ${
                 vision.inView ? "animate-panel-in" : "opacity-0"
               }`}
               style={{ boxShadow: PHOTO_SHADOW }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/images/about/vision.jpg"
                 alt={t("vision.title")}
-                className="h-[300px] w-full object-cover sm:h-[340px]"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={80}
+                className="object-cover"
               />
             </div>
             <div
-              className={`order-1 sm:order-2 ${
+              className={`order-1 md:order-2 ${
                 vision.inView ? "animate-panel-in" : "opacity-0"
               }`}
               style={{ animationDelay: "0.14s" }}

@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
+import { MobileMenuButton, MobileMenuPanel } from "./mobile-menu";
 
 const navItems = [
   { href: "/", key: "home" },
   { href: "/adgeminco", key: "about" },
-  { href: "/servicios", key: "services" },
+  { href: "/soluciones", key: "services" },
   { href: "/proveedores", key: "suppliers" },
   { href: "/talento", key: "talent" },
   { href: "/canal-etico", key: "ethics" },
@@ -32,6 +34,10 @@ export function Header() {
     width: 0,
   });
   const [isSticky, setIsSticky] = useState(false);
+  // One panel for the whole site; both headers only render a trigger.
+  // Stable identity so the panel's scroll-lock effect doesn't re-run each render.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const headerRef = useRef<HTMLElement>(null);
 
   // Detect scroll to toggle sticky header
@@ -99,18 +105,27 @@ export function Header() {
       <header ref={headerRef} className="absolute inset-x-0 top-0 z-20 bg-transparent">
         <div className="mx-auto max-w-5xl px-6">
           <div className="flex items-center py-5 text-xs">
-            <Link href="/" className="flex flex-[5] items-center gap-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            {/* py/-my pair widens the tap area around the small logo without
+                changing the row's height. */}
+            <Link
+              href="/"
+              className="-my-3 flex flex-1 items-center gap-2 py-3 lg:flex-[5]"
+            >
+              <Image
                 src="/images/logo/adgeminco-logo.png"
                 alt="ADGEMINCO"
-                className="h-5 w-auto"
+                width={3757}
+                height={436}
+                sizes="180px"
+                quality={90}
+                loading="eager"
+                className="h-5 w-auto object-contain"
               />
             </Link>
 
             <Link
               href="/proveedores"
-              className="flex flex-1 flex-col items-start leading-tight"
+              className="hidden flex-1 flex-col items-start leading-tight lg:flex"
             >
               <span className="font-medium uppercase text-white">
                 {t("topbar.phone")}
@@ -120,13 +135,18 @@ export function Header() {
               </span>
             </Link>
 
-            <div className="flex flex-1">
+            <div className="hidden flex-1 lg:flex">
               <LocaleSwitcher label={t("topbar.langLabel")} />
             </div>
+
+            <MobileMenuButton
+              open={menuOpen}
+              onOpen={() => setMenuOpen(true)}
+            />
           </div>
         </div>
 
-        <div className="mx-auto max-w-5xl px-6">
+        <div className="mx-auto hidden max-w-5xl px-6 lg:block">
           <div ref={lineRef} className="relative h-[2px] w-full bg-white">
             <div
               className="absolute top-1/2 h-[4px] -translate-y-1/2 bg-brand-blue transition-all duration-300"
@@ -135,7 +155,7 @@ export function Header() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-5xl px-6">
+        <div className="mx-auto hidden max-w-5xl px-6 lg:block">
           <nav className="flex items-center py-4">
             {navItems.map((item, index) => {
               return (
@@ -175,17 +195,20 @@ export function Header() {
       >
         <div className="mx-auto flex max-w-[1200px] items-center px-6 py-3">
           {/* Logo */}
-          <Link href="/" className="mr-6 shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+          <Link href="/" className="-my-3 mr-6 shrink-0 py-3">
+            <Image
               src="/images/logo/adgeminco-logo-navy.png"
               alt="ADGEMINCO"
-              className="h-5 w-auto"
+              width={4224}
+              height={656}
+              sizes="180px"
+              quality={90}
+              className="h-5 w-auto object-contain"
             />
           </Link>
 
           {/* Nav items */}
-          <nav className="flex flex-1 items-center">
+          <nav className="hidden flex-1 items-center lg:flex">
             {navItems.map((item, index) => (
               <div
                 key={item.key}
@@ -199,12 +222,12 @@ export function Header() {
                 )}
                 <Link
                   href={item.href}
-                  className="group flex flex-col items-center text-center leading-tight text-brand-navy transition-colors duration-200 hover:text-[#45B4E8]"
+                  className="group flex flex-col items-center text-center leading-tight text-brand-navy"
                 >
                   <span className="text-[13px] font-medium uppercase tracking-wide transition-all duration-200 group-hover:font-bold">
                     {t(`nav.${item.key}.title`)}
                   </span>
-                  <span className="font-calibri text-[11px] transition-all duration-200 group-hover:font-bold">
+                  <span className="font-calibri text-[11px] text-brand-navy/70">
                     {t(`nav.${item.key}.subtitle`)}
                   </span>
                 </Link>
@@ -213,13 +236,21 @@ export function Header() {
           </nav>
 
           {/* Language switcher */}
-          <div className="ml-6 shrink-0 text-xs">
+          <div className="ml-auto hidden shrink-0 text-xs lg:ml-6 lg:block">
             <LocaleSwitcher label={t("topbar.langLabel")} variant="dark" />
+          </div>
+
+          <div className="-mr-2 ml-auto lg:hidden">
+            <MobileMenuButton
+              open={menuOpen}
+              onOpen={() => setMenuOpen(true)}
+              variant="dark"
+            />
           </div>
         </div>
 
         {/* Bottom indicator line */}
-        <div className="mx-auto max-w-[1200px] px-6">
+        <div className="mx-auto hidden max-w-[1200px] px-6 lg:block">
           <div ref={stickyLineRef} className="relative h-[2px] w-full">
             <div
               className="absolute top-1/2 h-[3px] -translate-y-1/2 bg-brand-blue transition-all duration-300"
@@ -228,6 +259,12 @@ export function Header() {
           </div>
         </div>
       </div>
+
+      <MobileMenuPanel
+        items={navItems}
+        open={menuOpen}
+        onClose={closeMenu}
+      />
     </>
   );
 }

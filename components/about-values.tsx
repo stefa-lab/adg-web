@@ -23,12 +23,12 @@ export function AboutValues() {
         </h2>
 
         {/* Six columns so the last row of two sits offset under the first. */}
-        <div className="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-6">
+        <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-6">
           {items.map((item, i) => (
             <article
               key={item.title}
-              className={`border-t-[3px] border-[#2F6FB8] bg-white px-7 pb-9 pt-7 sm:col-span-2 sm:max-w-[260px] ${
-                i === 3 ? "sm:col-start-2" : ""
+              className={`border-t-[3px] border-[#2F6FB8] bg-white px-6 pb-9 pt-7 sm:px-7 lg:col-span-2 lg:max-w-[260px] ${
+                i === 3 ? "lg:col-start-2" : ""
               } ${inView ? "animate-panel-in" : "opacity-0"}`}
               style={{
                 boxShadow: "10.7px 10.7px 7.6px rgba(55, 108, 180, 0.2)",

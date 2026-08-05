@@ -1,27 +1,73 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useInView } from "@/hooks/use-in-view";
 
 const OFFICE_QUERY = "C. Fermin Tanguis 145, La Victoria 15034, Lima, Peru";
 
-function Field({ label, type = "text" }: { label: string; type?: string }) {
+function Field({
+  label,
+  type = "text",
+  value,
+  onChange,
+  required,
+}: {
+  label: string;
+  type?: string;
+  value: string;
+  onChange: (value: string) => void;
+  required?: boolean;
+}) {
   return (
     <label className="block">
       <span className="font-calibri text-[18px] text-brand-navy">{label}</span>
       <input
         type={type}
         aria-label={label}
+        required={required}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
         className="font-calibri mt-1 w-full bg-[#F2F4FA] px-3 py-2 text-[18px] text-brand-navy outline-none focus:ring-2 focus:ring-[#2F6FB8]"
       />
     </label>
   );
 }
 
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  phone: "",
+  subject: "",
+  message: "",
+};
+
 export function ContactContent() {
   const t = useTranslations("pages.contact");
   const card = useInView<HTMLDivElement>(0.15);
   const map = useInView<HTMLElement>(0.2);
+  const [form, setForm] = useState(EMPTY_FORM);
+
+  const set = (field: keyof typeof EMPTY_FORM) => (value: string) =>
+    setForm((prev) => ({ ...prev, [field]: value }));
+
+  // No mail server yet, so the button hands the message to the visitor's own
+  // email app, already addressed and filled in. Swap this for a POST to an
+  // API route once a sending service is set up.
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const subject = form.subject.trim() || t("formTitle");
+    const body = [
+      `${t("fieldName")}: ${form.name}`,
+      `${t("fieldEmail")}: ${form.email}`,
+      `${t("fieldPhone")}: ${form.phone}`,
+      "",
+      form.message,
+    ].join("\n");
+    window.location.href = `mailto:${t("mailValue")}?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(body)}`;
+  }
 
   return (
     <>
@@ -29,12 +75,12 @@ export function ContactContent() {
       <div className="relative z-20 px-6">
         <div
           ref={card.ref}
-          className={`mx-auto -mt-16 max-w-4xl rounded-2xl bg-white p-8 sm:-mt-20 sm:p-10 ${
+          className={`mx-auto -mt-16 max-w-4xl rounded-2xl bg-white p-6 sm:-mt-20 sm:p-10 ${
             card.inView ? "animate-panel-in" : "opacity-0"
           }`}
           style={{ boxShadow: "10.7px 10.7px 7.6px rgba(55, 108, 180, 0.2)" }}
         >
-          <div className="grid gap-10 sm:grid-cols-[1fr_1.6fr] sm:gap-12">
+          <div className="grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-12">
             {/* Contact details */}
             <div>
               <h2 className="font-calibri text-[25px] font-bold text-brand-navy">
@@ -65,14 +111,34 @@ export function ContactContent() {
               </h2>
               <form
                 className="mt-5 space-y-4"
-                onSubmit={(e) => e.preventDefault()}
+                onSubmit={handleSubmit}
                 aria-label={t("formTitle")}
               >
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label={t("fieldName")} />
-                  <Field label={t("fieldEmail")} type="email" />
-                  <Field label={t("fieldPhone")} type="tel" />
-                  <Field label={t("fieldSubject")} />
+                <div className="grid gap-4 min-[480px]:grid-cols-2">
+                  <Field
+                    label={t("fieldName")}
+                    value={form.name}
+                    onChange={set("name")}
+                    required
+                  />
+                  <Field
+                    label={t("fieldEmail")}
+                    type="email"
+                    value={form.email}
+                    onChange={set("email")}
+                    required
+                  />
+                  <Field
+                    label={t("fieldPhone")}
+                    type="tel"
+                    value={form.phone}
+                    onChange={set("phone")}
+                  />
+                  <Field
+                    label={t("fieldSubject")}
+                    value={form.subject}
+                    onChange={set("subject")}
+                  />
                 </div>
                 <label className="block">
                   <span className="font-calibri text-[18px] text-brand-navy">
@@ -80,7 +146,10 @@ export function ContactContent() {
                   </span>
                   <textarea
                     rows={3}
+                    required
                     aria-label={t("fieldMessage")}
+                    value={form.message}
+                    onChange={(e) => set("message")(e.target.value)}
                     className="font-calibri mt-1 w-full resize-none bg-[#F2F4FA] px-3 py-2 text-[18px] text-brand-navy outline-none focus:ring-2 focus:ring-[#2F6FB8]"
                   />
                 </label>

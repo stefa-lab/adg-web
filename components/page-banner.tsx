@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export function PageBanner({
   image,
   overline,
@@ -11,10 +13,17 @@ export function PageBanner({
 }) {
   return (
     <section className="relative z-10 bg-brand-navy">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url('${image}')` }}
+      {/* Es lo primero que se ve, así que carga de inmediato y con prioridad. */}
+      <Image
+        src={image}
+        alt=""
         aria-hidden
+        fill
+        sizes="100vw"
+        quality={80}
+        loading="eager"
+        fetchPriority="high"
+        className="object-cover object-center"
       />
 
       <div className="relative mx-auto flex min-h-[420px] max-w-7xl flex-col items-center justify-center px-6 pb-16 pt-24 text-center sm:min-h-[480px]">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
@@ -42,10 +43,17 @@ export function Hero() {
 
   return (
     <section className="relative z-10 bg-brand-navy">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/home/hero-cover.jpg')" }}
+      {/* Imagen principal de la portada: carga de inmediato y con prioridad. */}
+      <Image
+        src="/images/home/hero-cover.jpg"
+        alt=""
         aria-hidden
+        fill
+        sizes="100vw"
+        quality={80}
+        loading="eager"
+        fetchPriority="high"
+        className="object-cover object-center"
       />
 
       <div className="relative mx-auto flex min-h-[420px] max-w-7xl flex-col items-center justify-center px-6 pt-24 text-center sm:min-h-[480px] sm:translate-y-14">
@@ -66,7 +74,10 @@ export function Hero() {
       <div className="relative px-6 pb-10 sm:pb-0">
         <div className="mx-auto max-w-6xl sm:translate-y-1/2">
           <div
-            className="flex gap-0 overflow-x-auto scroll-smooth rounded-2xl bg-white p-4 sm:overflow-x-visible sm:p-6"
+            // The five cards only fit side by side from ~1000px, so the strip
+            // stays swipeable (and clipped) below lg. Letting it go
+            // overflow-visible earlier pushed the whole page wide on tablets.
+            className="snap-strip flex snap-x snap-mandatory gap-0 overflow-x-auto scroll-smooth rounded-2xl bg-white p-4 sm:p-6 lg:snap-none lg:overflow-x-visible"
             style={{
               boxShadow: "10.7px 10.7px 7.6px rgba(55, 108, 180, 0.2)",
             }}
@@ -76,9 +87,9 @@ export function Hero() {
                 key={project.name}
                 onMouseEnter={() => setHovered(index)}
                 onMouseLeave={() => setHovered(null)}
-                className={`group relative flex min-w-[150px] flex-1 flex-col items-center gap-0.5 px-3 py-4 text-center leading-none transition-all duration-300 hover:z-10 hover:-mb-12 hover:-mt-11 hover:rounded-2xl hover:bg-white hover:pb-16 hover:pt-10 hover:shadow-2xl hover:ring-1 hover:ring-black/5 sm:min-w-[170px] ${
+                className={`group relative flex min-w-[150px] flex-1 snap-start flex-col items-center gap-0.5 px-3 py-4 text-center leading-none transition-all duration-300 sm:min-w-[170px] lg:hover:z-10 lg:hover:-mb-12 lg:hover:-mt-11 lg:hover:rounded-2xl lg:hover:bg-white lg:hover:pb-16 lg:hover:pt-10 lg:hover:shadow-2xl lg:hover:ring-1 lg:hover:ring-black/5 ${
                   index === 0 || index === projects.length - 1
-                    ? "hover:-mx-6 hover:px-9"
+                    ? "lg:hover:-mx-6 lg:hover:px-9"
                     : ""
                 }`}
               >
@@ -91,19 +102,24 @@ export function Hero() {
                     }`}
                   />
                 )}
-                {/* Gray logo (default) */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                {/* Gray logo (desktop default; there is no hover on touch, so
+                    phones and tablets show the colour version straight away) */}
+                <Image
                   src={projectLogos[index].gray}
                   alt={project.name}
-                  className="h-[100px] w-auto max-w-[200px] object-contain group-hover:hidden"
+                  width={1334}
+                  height={461}
+                  quality={90}
+                  className="hidden h-[100px] w-auto max-w-[200px] object-contain lg:block lg:group-hover:hidden"
                 />
                 {/* Color logo (hover) */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={projectLogos[index].color}
                   alt={project.name}
-                  className="hidden h-[100px] w-auto max-w-[200px] object-contain group-hover:block"
+                  width={1334}
+                  height={461}
+                  quality={90}
+                  className="h-[100px] w-auto max-w-[200px] object-contain lg:hidden lg:group-hover:block"
                 />
                 <span className="text-[15px] font-bold uppercase leading-none text-brand-navy">
                   {project.name}
@@ -113,9 +129,9 @@ export function Hero() {
                 </span>
                 {/* Chevron link - appears on hover, jumps to this company on the services page */}
                 <Link
-                  href={`/servicios#${projectLogos[index].slug}`}
+                  href={`/soluciones/operaciones-y-proyectos#${projectLogos[index].slug}`}
                   aria-label={project.name}
-                  className="absolute bottom-5 left-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-[#2F6FB8] text-white opacity-0 shadow-lg transition-all duration-300 hover:bg-brand-navy group-hover:opacity-100"
+                  className="mt-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#2F6FB8] text-white shadow-lg transition-all duration-300 hover:bg-brand-navy lg:absolute lg:bottom-5 lg:left-1/2 lg:mt-0 lg:h-8 lg:w-8 lg:-translate-x-1/2 lg:opacity-0 lg:group-hover:opacity-100"
                 >
                   <svg
                     viewBox="0 0 24 24"

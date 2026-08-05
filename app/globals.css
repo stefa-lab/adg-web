@@ -29,6 +29,19 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-alegreya-sans-sc), Arial, Helvetica, sans-serif;
+  /* iOS Safari otherwise flashes a grey box behind every tapped link. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Horizontal card strips scroll by finger on phones; hide the scrollbar that
+   Android Chrome draws over them and let cards settle on a card boundary. */
+.snap-strip {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.snap-strip::-webkit-scrollbar {
+  display: none;
 }
 
 /* Subtle entrance animation, replayed each time a panel's content changes. */

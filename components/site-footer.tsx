@@ -1,13 +1,15 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
 const footerNav = [
   { href: "/adgeminco", key: "about" },
-  { href: "/servicios", key: "services" },
-  { href: "/talento", key: "talent" },
+  { href: "/soluciones", key: "services" },
   { href: "/proveedores", key: "suppliers" },
+  { href: "/talento", key: "talent" },
   { href: "/canal-etico", key: "ethics" },
   { href: "/contacto", key: "contact" },
 ] as const;
@@ -15,51 +17,70 @@ const footerNav = [
 export function SiteFooter() {
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
+  // Same address shown on the contact page, so it only lives in one place.
+  const tContact = useTranslations("pages.contact");
+  const [comment, setComment] = useState("");
+
+  // No mail server yet: hand the comment to the visitor's own email app,
+  // already addressed. Same approach as the contact form.
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!comment.trim()) return;
+    window.location.href = `mailto:${tContact("mailValue")}?subject=${encodeURIComponent(
+      t("writeTitle"),
+    )}&body=${encodeURIComponent(comment)}`;
+  }
 
   return (
     <footer>
       {/* Main dark area with background photo */}
       <div className="relative overflow-hidden bg-brand-navy">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/images/footer/footer-bg.jpg"
           alt=""
           aria-hidden
-          className="absolute inset-0 h-full w-full object-cover"
+          fill
+          sizes="100vw"
+          quality={70}
+          className="object-cover"
         />
-        <div className="relative mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-20 sm:flex-row sm:justify-between sm:py-28">
+        {/* Stacks on phones, two columns on tablets, one row from lg up. */}
+        <div className="relative mx-auto grid max-w-[1200px] gap-10 px-6 py-14 sm:grid-cols-2 sm:py-20 lg:flex lg:justify-between lg:py-28">
           {/* Brand + description + social */}
-          <div className="sm:w-[250px] sm:shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+          <div className="lg:w-[250px] lg:shrink-0">
+            <Image
               src="/images/logo/adgeminco-logo.png"
               alt="ADGEMINCO"
-              className="h-5 w-auto"
+              width={3757}
+              height={436}
+              sizes="180px"
+              quality={90}
+              className="h-5 w-auto object-contain"
             />
             <p className="font-calibri mt-5 text-[14px] font-light leading-tight text-white">
               {t("description")}
             </p>
             <div className="mt-6 flex gap-2">
               <a
-                href="https://www.youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="flex h-8 w-8 items-center justify-center bg-[#2F6FB8] text-white transition-colors hover:bg-white hover:text-[#2F6FB8]"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
-                  <path d="M23 12s0-3.4-.4-5c-.3-1-1-1.8-2-2C18.7 4.5 12 4.5 12 4.5s-6.7 0-8.6.5c-1 .2-1.8 1-2 2C1 8.6 1 12 1 12s0 3.4.4 5c.3 1 1 1.8 2 2 1.9.5 8.6.5 8.6.5s6.7 0 8.6-.5c1-.2 1.8-1 2-2 .4-1.6.4-5 .4-5zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z" />
-                </svg>
-              </a>
-              <a
-                href="https://www.linkedin.com"
+                href="https://www.linkedin.com/company/adgeminco-sac/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-8 w-8 items-center justify-center bg-[#2F6FB8] text-white transition-colors hover:bg-white hover:text-[#2F6FB8]"
+                className="flex h-11 w-11 items-center justify-center bg-[#2F6FB8] text-white transition-colors hover:bg-white hover:text-[#2F6FB8] lg:h-8 lg:w-8"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
                   <path d="M6.9 21H3.4V9h3.5v12zM5.1 7.4A2.1 2.1 0 1 1 5.1 3a2.1 2.1 0 0 1 0 4.4zM21 21h-3.5v-5.8c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.7V9H13v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5V21z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.facebook.com/profile.php?id=61580952953344"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="flex h-11 w-11 items-center justify-center bg-[#2F6FB8] text-white transition-colors hover:bg-white hover:text-[#2F6FB8] lg:h-8 lg:w-8"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+                  <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3-.04-1.3-.13-2.45-.13-2.42 0-4.08 1.48-4.08 4.2v2.34H7.5V13h2.67v8h3.33z" />
                 </svg>
               </a>
             </div>
@@ -73,9 +94,11 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2">
               {footerNav.map((item) => (
                 <li key={item.key}>
+                  {/* Extra vertical padding on touch screens so each row is a
+                      comfortable finger target; desktop keeps the tight rhythm. */}
                   <Link
                     href={item.href}
-                    className="font-calibri flex items-center gap-2 text-[14px] font-light uppercase text-white transition-all hover:font-bold hover:text-[#2F6FB8]"
+                    className="font-calibri flex items-center gap-2 py-1.5 text-[14px] font-light uppercase text-white transition-all hover:font-bold hover:text-[#2F6FB8] lg:py-0"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -96,7 +119,7 @@ export function SiteFooter() {
           </div>
 
           {/* Office + phone */}
-          <div className="sm:shrink-0">
+          <div className="lg:shrink-0">
             <h3 className="font-medium uppercase tracking-wide text-white" style={{ fontSize: '17px' }}>
               {t("officeTitle")}
             </h3>
@@ -118,7 +141,7 @@ export function SiteFooter() {
           </div>
 
           {/* Write to us */}
-          <div className="sm:w-[300px] sm:shrink-0">
+          <div className="lg:w-[300px] lg:shrink-0">
             <h3 className="font-medium uppercase tracking-wide text-white" style={{ fontSize: '17px' }}>
               {t("writeTitle")}
             </h3>
@@ -127,14 +150,19 @@ export function SiteFooter() {
             </p>
             <form
               className="mt-4 flex"
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleSubmit}
               aria-label={t("writeTitle")}
             >
               <input
                 type="text"
+                required
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
                 placeholder={t("writePlaceholder")}
                 aria-label={t("writePlaceholder")}
-                className="font-calibri min-w-0 flex-1 bg-white px-3 py-2 text-[14px] text-brand-navy outline-none placeholder:text-slate-400"
+                // 16px on phones: below that iOS Safari zooms the whole page
+                // in when the field gets focus.
+                className="font-calibri min-w-0 flex-1 bg-white px-3 py-2 text-[16px] text-brand-navy outline-none placeholder:text-slate-400 sm:text-[14px]"
               />
               <button
                 type="submit"
@@ -162,18 +190,21 @@ export function SiteFooter() {
       <div className="bg-white">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-6">
           <div className="font-calibri flex gap-10 text-[14px] text-brand-navy">
-            <a href="#" className="transition-colors hover:text-[#2F6FB8]">
+            <a href="#" className="py-2 transition-colors hover:text-[#2F6FB8] lg:py-0">
               {t("terms")}
             </a>
-            <a href="#" className="transition-colors hover:text-[#2F6FB8]">
+            <a href="#" className="py-2 transition-colors hover:text-[#2F6FB8] lg:py-0">
               {t("privacy")}
             </a>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/images/logo/adgeminco-logo-navy.png"
             alt="ADGEMINCO"
-            className="h-4 w-auto"
+            width={4224}
+            height={656}
+            sizes="140px"
+            quality={90}
+            className="h-4 w-auto object-contain"
           />
         </div>
       </div>

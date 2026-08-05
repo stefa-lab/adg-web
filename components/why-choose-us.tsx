@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 type Step = { label: string; paragraphs: string[] };
@@ -17,7 +18,9 @@ export function WhyChooseUs() {
   const [active, setActive] = useState(1);
 
   return (
-    <section className="font-calibri mx-auto max-w-5xl px-6 pb-20 pt-36 sm:pt-48">
+    // On phones the logo strip sits inside the hero, so it needs far less top
+    // padding than the straddled desktop layout.
+    <section className="font-calibri mx-auto max-w-5xl px-6 pb-20 pt-16 sm:pt-48">
       <h2 className="text-center text-3xl text-brand-navy sm:text-4xl">
         {t("titlePrefix")}{" "}
         <span className="font-bold">{t("titleHighlight")}</span>?
@@ -30,13 +33,13 @@ export function WhyChooseUs() {
               key={step.label}
               type="button"
               onClick={() => setActive(index)}
-              className="font-calibri flex-1 text-center text-[16px] font-semibold leading-snug transition-colors"
+              className="font-calibri flex-1 px-1 py-1 text-center text-[14px] font-semibold leading-snug transition-colors lg:py-0 sm:text-[16px]"
             >
               <span className="text-brand-navy">{step.label}</span>
             </button>
           ))}
         </div>
-        <div className="relative mt-3 h-7">
+        <div className="relative mt-3 h-9 lg:h-7">
           <div
             className="absolute top-1/2 h-[3px] -translate-y-1/2 bg-slate-200"
             style={{
@@ -54,7 +57,7 @@ export function WhyChooseUs() {
                   type="button"
                   onClick={() => setActive(index)}
                   aria-label={step.label}
-                  className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
+                  className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors lg:h-7 lg:w-7 ${
                     index === active ? "bg-white" : "bg-slate-300/40"
                   }`}
                   style={{
@@ -81,14 +84,16 @@ export function WhyChooseUs() {
         className="mt-14 grid gap-10 sm:grid-cols-2 sm:items-center sm:gap-16"
       >
         <div
-          className="animate-panel-in overflow-hidden bg-slate-100"
+          className="animate-panel-in relative aspect-[4/3] overflow-hidden bg-slate-100"
           style={{ boxShadow: "10.7px 10.7px 7.6px rgba(55, 108, 180, 0.2)" }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={stepImages[active]}
             alt={steps[active].label}
-            className="aspect-[4/3] h-full w-full object-cover"
+            fill
+            sizes="(max-width: 640px) 100vw, 50vw"
+            quality={80}
+            className="object-cover"
           />
         </div>
         <div className="space-y-4 text-[18px] text-brand-navy">
