@@ -44,10 +44,11 @@ export function SiteFooter() {
           quality={70}
           className="object-cover"
         />
-        {/* Stacks on phones, two columns on tablets, one row from lg up. */}
-        <div className="relative mx-auto grid max-w-[1200px] gap-10 px-6 py-14 sm:grid-cols-2 sm:py-20 lg:flex lg:justify-between lg:py-28">
+        {/* Apilado en teléfonos, dos columnas en tablets y una sola fila desde
+            xl. A 1024px las cuatro columnas no entran y se desbordaban. */}
+        <div className="relative mx-auto grid max-w-[1200px] gap-10 px-6 py-14 sm:grid-cols-2 sm:py-20 xl:flex xl:justify-between xl:py-28">
           {/* Brand + description + social */}
-          <div className="lg:w-[250px] lg:shrink-0">
+          <div className="xl:w-[250px] xl:shrink-0">
             <Image
               src="/images/logo/adgeminco-logo.png"
               alt="ADGEMINCO"
@@ -91,7 +92,7 @@ export function SiteFooter() {
             <h3 className="font-medium uppercase tracking-wide text-white" style={{ fontSize: '17px' }}>
               {t("menuTitle")}
             </h3>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4">
               {footerNav.map((item) => (
                 <li key={item.key}>
                   {/* Extra vertical padding on touch screens so each row is a
@@ -119,7 +120,7 @@ export function SiteFooter() {
           </div>
 
           {/* Office + phone */}
-          <div className="lg:shrink-0">
+          <div className="xl:shrink-0">
             <h3 className="font-medium uppercase tracking-wide text-white" style={{ fontSize: '17px' }}>
               {t("officeTitle")}
             </h3>
@@ -141,7 +142,7 @@ export function SiteFooter() {
           </div>
 
           {/* Write to us */}
-          <div className="lg:w-[300px] lg:shrink-0">
+          <div className="xl:w-[300px] xl:shrink-0">
             <h3 className="font-medium uppercase tracking-wide text-white" style={{ fontSize: '17px' }}>
               {t("writeTitle")}
             </h3>
@@ -162,7 +163,7 @@ export function SiteFooter() {
                 aria-label={t("writePlaceholder")}
                 // 16px on phones: below that iOS Safari zooms the whole page
                 // in when the field gets focus.
-                className="font-calibri min-w-0 flex-1 bg-white px-3 py-2 text-[16px] text-brand-navy outline-none placeholder:text-slate-400 sm:text-[14px]"
+                className="font-calibri min-w-0 flex-1 bg-white px-3 py-3 text-[16px] text-brand-navy outline-none placeholder:text-slate-400 lg:py-2 lg:text-[14px]"
               />
               <button
                 type="submit"
@@ -190,10 +191,10 @@ export function SiteFooter() {
       <div className="bg-white">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-6">
           <div className="font-calibri flex gap-10 text-[14px] text-brand-navy">
-            <a href="#" className="py-2 transition-colors hover:text-[#2F6FB8] lg:py-0">
+            <a href="#" className="py-2.5 transition-colors hover:text-[#2F6FB8] lg:py-0">
               {t("terms")}
             </a>
-            <a href="#" className="py-2 transition-colors hover:text-[#2F6FB8] lg:py-0">
+            <a href="#" className="py-2.5 transition-colors hover:text-[#2F6FB8] lg:py-0">
               {t("privacy")}
             </a>
           </div>

@@ -137,7 +137,7 @@ export function JobDetail({ job }: { job: Job }) {
                     href={`https://wa.me/51${number}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-calibri inline-flex items-center gap-2 py-1 text-[16px] text-brand-navy transition-colors hover:text-[#2F6FB8]"
+                    className="font-calibri inline-flex items-center gap-2 py-2.5 text-[16px] text-brand-navy transition-colors hover:text-[#2F6FB8] lg:py-1"
                   >
                     <svg
                       viewBox="0 0 24 24"

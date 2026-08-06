@@ -65,7 +65,17 @@
       "Bash(awk 'NR>=72 && NR<=175' components/suppliers-content.tsx)",
       "Bash(docker exec adgeminco-dev sh -c 'node -e \" *)",
       "Bash(grep -n \"{/\\\\* \\\\|</section>\" components/suppliers-content.tsx)",
-      "PowerShell(cd \"c:\\\\Users\\\\ASUS\\\\Documents\\\\ADG WEB\"; if \\(Test-Path .gitignore\\) { \"=== .gitignore ===\"; Get-Content .gitignore } else { \"sin .gitignore\" }; \"\"; \"=== peso de public/images ===\"; \"{0:N1} MB\" -f \\(\\(Get-ChildItem public\\\\images -Recurse -File | Measure-Object Length -Sum\\).Sum/1MB\\); \"\"; \"=== archivos sobre 50 MB \\(limite de aviso de GitHub\\) ===\"; Get-ChildItem public -Recurse -File | Where-Object { $_.Length -gt 50MB } | ForEach-Object { \"{0,7:N1} MB  {1}\" -f \\($_.Length/1MB\\), $_.Name }; \"\\(ninguno si no hay lineas arriba\\)\")"
+      "PowerShell(cd \"c:\\\\Users\\\\ASUS\\\\Documents\\\\ADG WEB\"; if \\(Test-Path .gitignore\\) { \"=== .gitignore ===\"; Get-Content .gitignore } else { \"sin .gitignore\" }; \"\"; \"=== peso de public/images ===\"; \"{0:N1} MB\" -f \\(\\(Get-ChildItem public\\\\images -Recurse -File | Measure-Object Length -Sum\\).Sum/1MB\\); \"\"; \"=== archivos sobre 50 MB \\(limite de aviso de GitHub\\) ===\"; Get-ChildItem public -Recurse -File | Where-Object { $_.Length -gt 50MB } | ForEach-Object { \"{0,7:N1} MB  {1}\" -f \\($_.Length/1MB\\), $_.Name }; \"\\(ninguno si no hay lineas arriba\\)\")",
+      "Bash(git push *)",
+      "Bash(git fetch *)",
+      "Bash(git pull *)",
+      "Bash(git stash *)",
+      "Bash(sort -u -t: -k3)",
+      "Bash(awk '/^═══/{res=$2\" \"$3} /ancho:|chico:/{print res\"  \"$0}' bp2h2m7ty.txt)",
+      "Bash(awk '/^═══/{res=$0; c=0} /⚠/{c++} /^$/{if\\(res!=\"\"\\)print res\" -> \"c\" rutas con avisos\"; } END{}' bp2h2m7ty.txt)",
+      "Bash(awk '/^═══/{res=$2} res!~/iPad/ && /tap  :/{sub\\(/^ *tap  : /,\"\"\\); print}' bp2h2m7ty.txt)",
+      "Bash(sed -i 's|className=\"py-2 transition-colors hover:text-\\\\[#2F6FB8\\\\] lg:py-0\"|className=\"py-2.5 transition-colors hover:text-[#2F6FB8] lg:py-0\"|g' components/site-footer.tsx)",
+      "Bash(sed -i 's|bg-white px-3 py-2 text-\\\\[16px\\\\] text-brand-navy outline-none placeholder:text-slate-400 sm:text-\\\\[14px\\\\]|bg-white px-3 py-3 text-[16px] text-brand-navy outline-none placeholder:text-slate-400 lg:py-2 lg:text-[14px]|' components/site-footer.tsx)"
     ],
     "additionalDirectories": [
       "c:\\Users\\ASUS\\Documents\\ADG WEB\\app\\[locale]\\servicios"

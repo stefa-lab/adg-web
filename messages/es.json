@@ -71,12 +71,20 @@
         "paragraphs": [
           "Aportamos una visión integral abarcando la totalidad de la operación, brindando respaldo con criterios técnicos sólidos.",
           "Adgeminco provee diversos servicios a un grupo de empresas mineras. Nos destacamos por nuestro servicio de soporte integral a las gestiones operativas, logísticas y administrativas de las unidades mineras."
+        ],
+        "labelLines": [
+          "Operaciones",
+          "mineras"
         ]
       },
       {
         "label": "Gestión de excelencia",
         "paragraphs": [
           "La esencia de Adgeminco es dar forma, dirección y orden a un ecosistema minero que crece de manera conjunta, permitiendo que cada compañía se enfoque en lo que mejor sabe hacer."
+        ],
+        "labelLines": [
+          "Gestión de",
+          "excelencia"
         ]
       },
       {
@@ -84,6 +92,10 @@
         "paragraphs": [
           "Adgeminco ha elegido honrar la confianza construida con cada uno de nuestros socios, proveedores y colaboradores.",
           "Nuestra identidad se mantiene firme, nuestros compromisos se sostienen en el tiempo, y nuestra forma de trabajar no cambia según las circunstancias."
+        ],
+        "labelLines": [
+          "Trayectoria en",
+          "el tiempo"
         ]
       }
     ]
@@ -105,6 +117,14 @@
       "Trabajar con responsabilidad",
       "e innovación para crear",
       "valor compartido"
+    ],
+    "titleLinesMobile": [
+      "Trabajar con",
+      "responsabilidad",
+      "e innovación",
+      "para crear",
+      "valor",
+      "compartido"
     ]
   },
   "services": {
@@ -626,8 +646,8 @@
     "writeTitle": "Escríbenos",
     "writeText": "Para nosotros son muy importantes sus comentarios, lo invitamos a compartirlos.",
     "writePlaceholder": "Escribe tus comentarios",
-    "terms": "Terms & Conditions",
-    "privacy": "Privacy Policy",
+    "terms": "Términos y Condiciones",
+    "privacy": "Política de Privacidad",
     "rights": "Todos los derechos reservados."
   }
 }

@@ -62,7 +62,8 @@ function TabbedPanel({
               onClick={() => setActive(i)}
               // Las dos llevan borde inferior, transparente en la inactiva,
               // para que midan igual y nada salte al cambiar.
-              className={`border-b-2 px-4 py-2 text-[13px] font-bold uppercase leading-none tracking-[0.08em] transition-colors duration-200 ${
+              // Más alto en táctil; en escritorio conserva el alto aprobado.
+              className={`border-b-2 px-4 py-3.5 text-[13px] font-bold uppercase leading-none tracking-[0.08em] transition-colors duration-200 lg:py-2 ${
                 isActive
                   ? "border-[#2F6FB8] bg-brand-navy text-white"
                   : "border-transparent bg-[#E8ECF7] text-[#2F6FB8] hover:bg-[#DCE3F2]"

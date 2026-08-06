@@ -227,7 +227,7 @@ export function Header() {
                   <span className="text-[13px] font-medium uppercase tracking-wide transition-all duration-200 group-hover:font-bold">
                     {t(`nav.${item.key}.title`)}
                   </span>
-                  <span className="font-calibri text-[11px] text-brand-navy/70">
+                  <span className="font-calibri text-[12px] text-brand-navy/70">
                     {t(`nav.${item.key}.subtitle`)}
                   </span>
                 </Link>

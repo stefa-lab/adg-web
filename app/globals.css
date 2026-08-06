@@ -44,6 +44,36 @@ body {
   display: none;
 }
 
+/* Tira de logos que avanza sola en pantallas chicas. La lista va duplicada,
+   así que al llegar al 50% el ciclo reinicia sin salto visible. Desde lg no
+   hay animación: ahí las cinco entran en fila. */
+@keyframes logos-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1023px) {
+  .logos-marquee {
+    animation: logos-marquee 24s linear infinite;
+    width: max-content;
+  }
+  /* Se detiene mientras el dedo está encima, para poder tocar la tarjeta. */
+  .logos-marquee:active,
+  .logos-marquee:focus-within {
+    animation-play-state: paused;
+  }
+  /* Si el visitante pide menos movimiento, la tira se queda quieta. */
+  @media (prefers-reduced-motion: reduce) {
+    .logos-marquee {
+      animation: none;
+    }
+  }
+}
+
 /* Subtle entrance animation, replayed each time a panel's content changes. */
 @keyframes panel-fade-in {
   from {
