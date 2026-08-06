@@ -4,7 +4,12 @@ import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-type Step = { label: string; paragraphs: string[] };
+type Step = {
+  label: string;
+  /** El mismo rótulo partido en dos, para forzar el corte en celular. */
+  labelLines: [string, string];
+  paragraphs: string[];
+};
 
 const stepImages = [
   "/images/home/operaciones-mineras.jpg",
@@ -18,8 +23,8 @@ export function WhyChooseUs() {
   const [active, setActive] = useState(1);
 
   return (
-    // On phones the logo strip sits inside the hero, so it needs far less top
-    // padding than the straddled desktop layout.
+    // En celular la tira de logos va antes, dentro del hero; de sm en adelante
+    // monta sobre esta sección y necesita el espacio de arriba.
     <section className="font-calibri mx-auto max-w-5xl px-6 pb-20 pt-16 sm:pt-48">
       <h2 className="text-center text-3xl text-brand-navy sm:text-4xl">
         {t("titlePrefix")}{" "}
@@ -33,13 +38,18 @@ export function WhyChooseUs() {
               key={step.label}
               type="button"
               onClick={() => setActive(index)}
-              className="font-calibri flex-1 px-1 py-1 text-center text-[14px] font-semibold leading-snug transition-colors lg:py-0 sm:text-[16px]"
+              className="font-calibri flex-1 px-1 py-2.5 text-center text-[14px] font-semibold leading-[1.15] transition-colors sm:text-[16px] lg:py-0 lg:leading-snug"
             >
-              <span className="text-brand-navy">{step.label}</span>
+              {/* En celular el rótulo va partido en dos líneas fijas; desde lg
+                  fluye solo, como estaba. */}
+              <span className="text-brand-navy">
+                {step.labelLines[0]}
+                <br className="lg:hidden" /> {step.labelLines[1]}
+              </span>
             </button>
           ))}
         </div>
-        <div className="relative mt-3 h-9 lg:h-7">
+        <div className="relative mt-3 h-7">
           <div
             className="absolute top-1/2 h-[3px] -translate-y-1/2 bg-slate-200"
             style={{
@@ -57,7 +67,7 @@ export function WhyChooseUs() {
                   type="button"
                   onClick={() => setActive(index)}
                   aria-label={step.label}
-                  className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors lg:h-7 lg:w-7 ${
+                  className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
                     index === active ? "bg-white" : "bg-slate-300/40"
                   }`}
                   style={{

@@ -140,7 +140,7 @@ export function MobileMenuPanel({
                 key={item.key}
                 href={item.href}
                 tabIndex={open ? 0 : -1}
-                className="block border-b border-white/10 py-4"
+                className="block border-b border-white/10 py-2.5"
               >
                 <span
                   className={`block text-[16px] uppercase tracking-wide ${

@@ -46,11 +46,11 @@ export function StatsSection() {
     <section ref={ref} className="bg-[#F2F4FA] px-6 py-10 sm:py-8">
       <div className="mx-auto grid max-w-5xl items-center gap-8 sm:grid-cols-[1.55fr_1fr]">
         {/* Left: stats grid */}
-        <div className="grid grid-cols-1 justify-start gap-x-10 gap-y-6 min-[560px]:grid-cols-[auto_auto] sm:gap-y-10">
+        <div className="grid grid-cols-2 justify-start gap-x-1 gap-y-6 sm:gap-x-10 sm:gap-y-10">
           {items.map((item, i) => (
             <div
               key={item.value}
-              className={`flex items-center gap-3 ${
+              className={`flex items-center gap-2 sm:gap-3 ${
                 inView ? "animate-panel-in" : "opacity-0"
               }`}
               style={{ animationDelay: `${i * 0.12}s` }}
