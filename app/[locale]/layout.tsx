@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Alegreya_Sans_SC } from "next/font/google";
+import { Alegreya_Sans_SC, Carlito } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/header";
@@ -10,6 +11,15 @@ import "../globals.css";
 const alegreyaSansSC = Alegreya_Sans_SC({
   variable: "--font-alegreya-sans-sc",
   weight: ["400", "500", "700", "800"],
+  subsets: ["latin"],
+});
+
+// Calibri solo existe en Windows. En iPhone y Android la cadena caía en
+// Optima, que se ve muy distinta. Carlito es libre y comparte las medidas de
+// Calibri, así que entra como recambio sin mover ni un renglón de sitio.
+const carlito = Carlito({
+  variable: "--font-carlito",
+  weight: ["400", "700"],
   subsets: ["latin"],
 });
 
@@ -36,10 +46,16 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  // Sin esto next-intl no sabe el idioma hasta que llega la petición, así que
+  // Next marca todas las rutas como dinámicas y las rehace en cada visita.
+  // Declarándolo aquí y en cada página, el HTML se genera una sola vez al
+  // compilar y luego se sirve tal cual.
+  setRequestLocale(locale);
+
   return (
     <html
       lang={locale}
-      className={`${alegreyaSansSC.variable} h-full antialiased`}
+      className={`${alegreyaSansSC.variable} ${carlito.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-slate-900">
         <NextIntlClientProvider>

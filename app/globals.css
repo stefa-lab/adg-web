@@ -15,9 +15,12 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-alegreya-sans-sc);
-  --font-calibri: Calibri, "Segoe UI", Candara, Optima, sans-serif;
-  --font-calibri-light: "Calibri Light", Calibri, "Segoe UI Light", "Segoe UI",
-    sans-serif;
+  /* Calibri va primero: en Windows se ve exactamente igual que siempre.
+     Carlito entra detrás para iPhone y Android, donde Calibri no existe y
+     antes caía en Optima. Comparten medidas, así que nada se recoloca. */
+  --font-calibri: Calibri, var(--font-carlito), "Segoe UI", Candara, sans-serif;
+  --font-calibri-light: "Calibri Light", Calibri, var(--font-carlito),
+    "Segoe UI Light", "Segoe UI", sans-serif;
 
   --color-brand-navy: var(--color-brand-navy);
   --color-brand-blue: var(--color-brand-blue);

@@ -23,8 +23,11 @@ export function EthicsContent() {
               intro.inView ? "animate-purpose-in" : "opacity-0"
             }`}
           >
-            {t("introTitleTop")}
-            <span className="block font-bold">{t("introTitleBottom")}</span>
+            {t("introTitleTop")}{" "}
+            {/* En celular va todo en un renglón; desde sm vuelve a partirse en
+                dos como está aprobado. El {" "} es necesario porque JSX se come
+                el espacio entre un texto y el elemento de la línea siguiente. */}
+            <span className="font-bold sm:block">{t("introTitleBottom")}</span>
           </h2>
           <p
             className={`font-calibri text-[18px] leading-snug text-brand-navy ${

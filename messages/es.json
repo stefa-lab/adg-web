@@ -57,7 +57,7 @@
         "featured": true
       },
       {
-        "name": "Proyecto Alicia",
+        "name": "Minera Alicia",
         "location": "Apurímac"
       }
     ]
@@ -192,6 +192,14 @@
           "Una buena gestión es una",
           "forma de cuidar a las personas",
           "detrás de cada operación"
+        ],
+        "titleLinesMobile": [
+          "Una buena",
+          "gestión es una",
+          "forma de cuidar",
+          "a las personas",
+          "detrás de cada",
+          "operación"
         ]
       },
       "values": {
@@ -256,7 +264,7 @@
         {
           "key": "operaciones-y-proyectos",
           "title": "Operaciones y proyectos",
-          "body": "Las unidades mineras que gerenciamos: Yanaquihua, Orex, Chalhuane, Soledad y Proyecto Alicia."
+          "body": "Las unidades mineras que gerenciamos: Yanaquihua, Orex, Chalhuane, Soledad y Alicia."
         }
       ],
       "cta": "Ver más"
@@ -365,10 +373,10 @@
           {
             "name": "Minera Soledad",
             "district": "Distrito de Andaray",
-            "body": "Minera La Soledad es una empresa dedicada a la exploración y explotación aurífera, ubicada en la quebrada Purimarca, distrito de Andaray, provincia de Condesuyos.\n\nEl área es un yacimiento minero conocido desde la colonia, explotado inicialmente por mineros informales. En las décadas de los 70 y 80, empresas como Buenaventura y CEDIMIN realizaron los primeros estudios de prospección, y entre 1998 y 2000 CEDIMIN elaboró un inventario detallado de las vetas. Entre 2002 y 2004, la Compañía Minera Titán operó la veta Buenos Aires bajo alquiler, hasta que en 2010 Minera La Soledad inició las operaciones que mantiene hasta la actualidad.\n\nComo pequeña operación minera, se especializa en un método de explotación selectivo, con un trabajo meticuloso y de gran expertise en la extracción del mineral, cumpliendo los más altos estándares reconocidos por los mercados internacionales."
+            "body": "Minera Soledad es una empresa dedicada a la exploración y explotación aurífera, ubicada en la quebrada Purimarca, distrito de Andaray, provincia de Condesuyos.\n\nEl área es un yacimiento minero conocido desde la colonia, explotado inicialmente por mineros informales. En las décadas de los 70 y 80, empresas como Buenaventura y CEDIMIN realizaron los primeros estudios de prospección, y entre 1998 y 2000 CEDIMIN elaboró un inventario detallado de las vetas. Entre 2002 y 2004, la Compañía Minera Titán operó la veta Buenos Aires bajo alquiler, hasta que en 2010 Minera Soledad inició las operaciones que mantiene hasta la actualidad.\n\nComo pequeña operación minera, se especializa en un método de explotación selectivo, con un trabajo meticuloso y de gran expertise en la extracción del mineral, cumpliendo los más altos estándares reconocidos por los mercados internacionales."
           },
           {
-            "name": "Proyecto Alicia",
+            "name": "Minera Alicia",
             "district": "Distrito de Sañayca",
             "body": "Minera Alicia es una operación de tajo abierto enfocada en la extracción y producción responsable de hierro, con instalaciones estratégicamente ubicadas en el distrito de Sañayca (Apurímac). Su gestión operativa emplea tecnología moderna para maximizar la eficiencia del yacimiento, priorizando rigurosos estándares de seguridad industrial, mitigación ambiental y mejora continua en todas sus fases productivas.\n\nLa sostenibilidad y el desarrollo socioeconómico regional son ejes centrales de la compañía. Integrando de manera indivisible la gestión responsable de los recursos naturales y una convivencia armónica, busca generar un crecimiento sostenible que impulse la economía local y aporte beneficios tangibles al desarrollo integral de las comunidades aledañas."
           }
@@ -474,6 +482,16 @@
           "Construimos relaciones con nuestros",
           "proveedores basadas en transparencia",
           "y cumplimiento mutuo"
+        ],
+        "titleLinesMobile": [
+          "Construimos",
+          "relaciones con",
+          "nuestros",
+          "proveedores",
+          "basadas en",
+          "transparencia",
+          "y cumplimiento",
+          "mutuo"
         ],
         "imageAlt": "Colaboradores de Adgeminco en operación"
       },

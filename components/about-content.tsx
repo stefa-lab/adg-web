@@ -27,8 +27,11 @@ export function AboutContent() {
               whoWeAre.inView ? "animate-purpose-in" : "opacity-0"
             }`}
           >
-            {t("whoWeAre.titleTop")}
-            <span className="block font-bold">
+            {t("whoWeAre.titleTop")}{" "}
+            {/* En celular va todo en un renglón; desde sm vuelve a partirse en
+                dos como está aprobado. El {" "} es necesario porque JSX se come
+                el espacio entre un texto y el elemento de la línea siguiente. */}
+            <span className="font-bold sm:block">
               {t("whoWeAre.titleBottom")}
             </span>
           </h2>

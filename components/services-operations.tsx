@@ -103,12 +103,18 @@ export function ServicesOperations() {
       <section ref={intro.ref} className="bg-[#F2F4FA] px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center md:gap-16">
           <h2
-            className={`font-calibri text-3xl leading-none text-brand-navy sm:text-4xl ${
+            // Este título es el más largo de la web: en un renglón necesita
+            // 308px y un teléfono de 360 solo deja 312. De 360 en adelante va a
+            // sus 30px de siempre; por debajo baja lo justo para no partirse.
+            className={`font-calibri text-[clamp(26px,10vw_-_6px,30px)] leading-none text-brand-navy sm:text-4xl ${
               intro.inView ? "animate-purpose-in" : "opacity-0"
             }`}
           >
-            {t("titleTop")}
-            <span className="block font-bold">{t("titleBottom")}</span>
+            {t("titleTop")}{" "}
+            {/* En celular va todo en un renglón; desde sm vuelve a partirse en
+                dos como está aprobado. El {" "} es necesario porque JSX se come
+                el espacio entre un texto y el elemento de la línea siguiente. */}
+            <span className="font-bold sm:block">{t("titleBottom")}</span>
           </h2>
           <p
             className={`font-calibri text-[18px] leading-snug text-brand-navy ${

@@ -1,8 +1,37 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
 import { useInView } from "@/hooks/use-in-view";
+
+/**
+ * Antes había dos `<Image>` con clases de mostrar y ocultar, y el navegador se
+ * descargaba las dos versiones aunque solo se viera una. Con `<picture>` y los
+ * srcSet de `getImageProps`, cada pantalla se baja únicamente la suya.
+ */
+const {
+  props: { srcSet: propositoEscritorio },
+} = getImageProps({
+  alt: "",
+  src: "/images/home/purpose-cover.jpg",
+  width: 10638,
+  height: 2620,
+  quality: 80,
+  sizes: "100vw",
+});
+
+const { props: propositoMovil } = getImageProps({
+  alt: "",
+  src: "/images/home/purpose-cover-movil.jpg",
+  width: 3079,
+  height: 1666,
+  quality: 80,
+  // Por debajo de 640 la franja tiene alto fijo (320px) y `object-cover` la
+  // dibuja desbordada por los lados para llenarlo, siempre con el mismo ancho:
+  // 320 × 1.848 = 592px, sin importar la pantalla. Pedir ese número exacto es
+  // más preciso que estimarlo con vw: ni se amplía ni se descarga de más.
+  sizes: "(min-width: 640px) 100vw, 600px",
+});
 
 export function OurPurpose() {
   const t = useTranslations("ourPurpose");
@@ -13,26 +42,18 @@ export function OurPurpose() {
       ref={ref}
       className="relative min-h-[320px] overflow-hidden sm:min-h-[380px]"
     >
-      {/* Desktop image */}
-      <Image
-        src="/images/home/purpose-cover.jpg"
-        alt=""
-        aria-hidden
-        fill
-        sizes="100vw"
-        quality={80}
-        className="hidden object-cover sm:block"
-      />
-      {/* Mobile image */}
-      <Image
-        src="/images/home/purpose-cover-movil.jpg"
-        alt=""
-        aria-hidden
-        fill
-        sizes="100vw"
-        quality={80}
-        className="object-cover sm:hidden"
-      />
+      <picture>
+        <source
+          media="(min-width: 640px)"
+          srcSet={propositoEscritorio}
+          sizes="100vw"
+        />
+        <img
+          {...propositoMovil}
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </picture>
       <div className="absolute inset-0 z-10 flex flex-col justify-center pl-[56%] pr-4 sm:pl-[57%] sm:pr-6">
         <span
           className={`font-calibri text-base font-bold uppercase leading-none tracking-wide text-white/80 sm:text-lg ${
