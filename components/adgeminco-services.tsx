@@ -98,8 +98,11 @@ export function AdgemincoServices() {
               intro.inView ? "animate-purpose-in" : "opacity-0"
             }`}
           >
-            {t("intro.titleTop")}
-            <span className="block font-bold">{t("intro.titleBottom")}</span>
+            {t("intro.titleTop")}{" "}
+            {/* En celular va todo en un renglón; desde sm vuelve a partirse en
+                dos como está aprobado. El {" "} es necesario porque JSX se come
+                el espacio entre un texto y el elemento de la línea siguiente. */}
+            <span className="font-bold sm:block">{t("intro.titleBottom")}</span>
           </h2>
           <p
             className={`font-calibri hyphens-auto text-justify text-[17px] leading-snug text-brand-navy ${

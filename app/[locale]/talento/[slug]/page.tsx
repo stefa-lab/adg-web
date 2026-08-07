@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { getJob, getJobs } from "@/lib/jobs";
 import { JobDetail } from "@/components/job-detail";
 import { routing } from "@/i18n/routing";
@@ -12,9 +13,13 @@ export function generateStaticParams() {
 export default async function JobPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  // Junto con el mismo aviso en el layout, permite que cada convocatoria se
+  // genere una sola vez al compilar en vez de renderizarse en cada visita.
+  setRequestLocale(locale);
+
   const job = getJob(slug);
 
   if (!job) {

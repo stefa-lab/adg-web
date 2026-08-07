@@ -1,9 +1,41 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
 import { useInView } from "@/hooks/use-in-view";
+
+/**
+ * La franja de "Nuestro compromiso" es panorámica en escritorio (relación 4) y
+ * compacta en el celular (1.29 a 1.54). Cada versión de la foto trae su propio
+ * panel azul, y el `<picture>` hace que cada dispositivo descargue solo la suya:
+ * con dos `<Image>` y clases de mostrar/ocultar el navegador se baja las dos, y
+ * la de escritorio pesa 9 MB.
+ */
+const {
+  props: { srcSet: compromisoEscritorio },
+} = getImageProps({
+  alt: "",
+  src: "/images/proveedores/compromiso.jpg",
+  width: 10640,
+  height: 2622,
+  quality: 80,
+  sizes: "100vw",
+});
+
+const { props: compromisoMovil } = getImageProps({
+  alt: "",
+  src: "/images/proveedores/compromiso-movil.jpg",
+  width: 3080,
+  height: 1667,
+  quality: 90,
+  // Por debajo de 640 la franja tiene alto fijo (280px) y `object-cover` la
+  // dibuja desbordada por los lados para llenarlo, siempre con el mismo ancho:
+  // 280 × 1.848 = 518px, sin importar la pantalla. Pedir ese número exacto es
+  // más preciso que estimarlo con vw. De 640 en adelante la franja ya es
+  // panorámica y con 100vw sobra.
+  sizes: "(min-width: 640px) 100vw, 520px",
+});
 
 type Tab = {
   key: string;
@@ -164,12 +196,19 @@ export function SuppliersContent() {
           className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center md:gap-16"
         >
           <h2
-            className={`font-calibri text-3xl leading-none text-brand-navy sm:text-4xl ${
+            // Los tres títulos de esta página comparten tamaño en celular y lo
+            // marca el más largo, "Abastecimiento responsable": en un renglón
+            // pide 354px a 30px y un teléfono de 360 solo deja 312. Desde unos
+            // 405px de pantalla vuelven a los 30px de siempre.
+            className={`font-calibri text-[clamp(22px,8.42vw_-_4.95px,30px)] leading-none text-brand-navy sm:text-4xl ${
               intro.inView ? "animate-purpose-in" : "opacity-0"
             }`}
           >
-            {t("intro.titleTop")}
-            <span className="block font-bold">{t("intro.titleBottom")}</span>
+            {t("intro.titleTop")}{" "}
+            {/* En celular va todo en un renglón; desde sm vuelve a partirse en
+                dos como está aprobado. El {" "} es necesario porque JSX se come
+                el espacio entre un texto y el elemento de la línea siguiente. */}
+            <span className="font-bold sm:block">{t("intro.titleBottom")}</span>
           </h2>
           <div className="space-y-4">
             {(t.raw("intro.paragraphs") as string[]).map((paragraph, i) => (
@@ -227,12 +266,14 @@ export function SuppliersContent() {
           className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[2fr_3fr] md:items-start md:gap-12"
         >
           <h2
-            className={`font-calibri text-3xl leading-none text-brand-navy sm:text-4xl ${
+            // Mismo tamaño fluido que los otros dos títulos de la página; este
+            // es el que lo marca por ser el más largo.
+            className={`font-calibri text-[clamp(22px,8.42vw_-_4.95px,30px)] leading-none text-brand-navy sm:text-4xl ${
               sourcing.inView ? "animate-purpose-in" : "opacity-0"
             }`}
           >
-            {t("responsibleSourcing.titleTop")}
-            <span className="block font-bold">
+            {t("responsibleSourcing.titleTop")}{" "}
+            <span className="font-bold sm:block">
               {t("responsibleSourcing.titleBottom")}
             </span>
           </h2>
@@ -251,20 +292,22 @@ export function SuppliersContent() {
         ref={commitment.ref}
         className="relative min-h-[280px] overflow-hidden sm:min-h-[340px]"
       >
-        <Image
-          src="/images/proveedores/compromiso.jpg"
-          alt=""
-          aria-hidden
-          fill
-          sizes="100vw"
-          quality={80}
-          className="bg-brand-navy object-cover"
-        />
+        <picture>
+          <source
+            media="(min-width: 768px)"
+            srcSet={compromisoEscritorio}
+            sizes="100vw"
+          />
+          <img
+            {...compromisoMovil}
+            aria-hidden
+            className="absolute inset-0 h-full w-full bg-brand-navy object-cover"
+          />
+        </picture>
 
-        {/* On phones the text lands on top of the photo, so it needs a scrim. */}
-        <div className="absolute inset-0 bg-brand-navy/45 md:hidden" aria-hidden />
-
-        <div className="absolute inset-0 z-10 flex flex-col justify-center px-6 md:ml-[57%] md:pr-10">
+        {/* Ya no hace falta velo: las dos versiones de la foto traen el panel
+            azul y el texto se apoya siempre sobre él. */}
+        <div className="absolute inset-0 z-10 flex flex-col justify-center pl-[58%] pr-4 md:ml-[57%] md:pl-0 md:pr-10">
           <span
             className={`font-calibri text-[14px] font-bold uppercase leading-none tracking-wide text-white/80 sm:text-[16px] ${
               commitment.inView ? "animate-purpose-in" : "opacity-0"
@@ -272,7 +315,25 @@ export function SuppliersContent() {
           >
             {t("commitment.overline")}
           </span>
-          <h2 className="mt-2 text-[20px] font-bold uppercase leading-tight text-white sm:text-[24px]">
+          {/* La columna sobre el panel azul deja 135px en un teléfono de 360 y
+              165px en uno de 430. La línea más larga ("Y CUMPLIMIENTO") mide 133
+              a 18px, así que el tamaño acompaña al ancho: 15px en el más chico,
+              20px de 430 en adelante. */}
+          <h2 className="mt-2 text-[clamp(15px,0.45px_+_4.545vw,20px)] font-bold uppercase leading-tight text-white md:hidden">
+            {t.raw("commitment.titleLinesMobile").map((line: string, i: number) => (
+              <span
+                key={line}
+                className={`block ${
+                  commitment.inView ? "animate-purpose-in" : "opacity-0"
+                }`}
+                style={{ animationDelay: `${0.07 + i * 0.07}s` }}
+              >
+                {line}
+              </span>
+            ))}
+          </h2>
+
+          <h2 className="mt-2 hidden text-[24px] font-bold uppercase leading-tight text-white md:block">
             {t.raw("commitment.titleLines").map((line: string, i: number) => (
               <span
                 key={line}
@@ -296,12 +357,13 @@ export function SuppliersContent() {
           className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[2fr_3fr] md:items-start md:gap-12"
         >
           <h2
-            className={`font-calibri text-3xl leading-none text-brand-navy sm:text-4xl ${
+            // Mismo tamaño fluido que los otros dos títulos de la página.
+            className={`font-calibri text-[clamp(22px,8.42vw_-_4.95px,30px)] leading-none text-brand-navy sm:text-4xl ${
               registry.inView ? "animate-purpose-in" : "opacity-0"
             }`}
           >
-            {t("registry.titleTop")}
-            <span className="block font-bold">{t("registry.titleBottom")}</span>
+            {t("registry.titleTop")}{" "}
+            <span className="font-bold sm:block">{t("registry.titleBottom")}</span>
           </h2>
 
           <div

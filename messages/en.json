@@ -57,7 +57,7 @@
         "featured": true
       },
       {
-        "name": "Proyecto Alicia",
+        "name": "Minera Alicia",
         "location": "Apurímac"
       }
     ]
@@ -192,6 +192,14 @@
           "Good management is a way",
           "of caring for the people",
           "behind every operation"
+        ],
+        "titleLinesMobile": [
+          "Good",
+          "management is",
+          "a way of caring",
+          "for the people",
+          "behind every",
+          "operation"
         ]
       },
       "values": {
@@ -256,7 +264,7 @@
         {
           "key": "operaciones-y-proyectos",
           "title": "Operations and projects",
-          "body": "The mining units we manage: Yanaquihua, Orex, Chalhuane, Soledad and Proyecto Alicia."
+          "body": "The mining units we manage: Yanaquihua, Orex, Chalhuane, Soledad and Alicia."
         }
       ],
       "cta": "Read more"
@@ -365,10 +373,10 @@
           {
             "name": "Minera Soledad",
             "district": "Andaray District",
-            "body": "Minera La Soledad is a company dedicated to gold exploration and mining, located in the Purimarca ravine, district of Andaray, province of Condesuyos.\n\nThe area is a mineral deposit known since colonial times, first worked by informal miners. In the 1970s and 1980s, companies such as Buenaventura and CEDIMIN carried out the first prospecting studies, and between 1998 and 2000 CEDIMIN produced a detailed inventory of the veins. Between 2002 and 2004, Compañía Minera Titán operated the Buenos Aires vein under lease, until in 2010 Minera La Soledad began the operations it maintains to this day.\n\nAs a small-scale mining operation, it specialises in selective extraction methods, with meticulous, highly skilled work to extract the mineral, meeting the highest standards recognised by international markets."
+            "body": "Minera Soledad is a company dedicated to gold exploration and mining, located in the Purimarca ravine, district of Andaray, province of Condesuyos.\n\nThe area is a mineral deposit known since colonial times, first worked by informal miners. In the 1970s and 1980s, companies such as Buenaventura and CEDIMIN carried out the first prospecting studies, and between 1998 and 2000 CEDIMIN produced a detailed inventory of the veins. Between 2002 and 2004, Compañía Minera Titán operated the Buenos Aires vein under lease, until in 2010 Minera Soledad began the operations it maintains to this day.\n\nAs a small-scale mining operation, it specialises in selective extraction methods, with meticulous, highly skilled work to extract the mineral, meeting the highest standards recognised by international markets."
           },
           {
-            "name": "Proyecto Alicia",
+            "name": "Minera Alicia",
             "district": "Sañayca District",
             "body": "Minera Alicia is an open-pit operation focused on the responsible extraction and production of iron, with facilities strategically located in the district of Sañayca (Apurímac). Its operational management uses modern technology to maximize the deposit's efficiency, prioritizing rigorous standards of industrial safety, environmental mitigation and continuous improvement across all production phases.\n\nSustainability and regional socioeconomic development are central to the company. By inseparably integrating responsible management of natural resources and harmonious coexistence, it seeks to generate sustainable growth that boosts the local economy and delivers tangible benefits to the comprehensive development of neighboring communities."
           }
@@ -474,6 +482,16 @@
           "We build relationships with our",
           "suppliers based on transparency",
           "and mutual compliance"
+        ],
+        "titleLinesMobile": [
+          "We build",
+          "relationships",
+          "with our",
+          "suppliers",
+          "based on",
+          "transparency",
+          "and mutual",
+          "compliance"
         ],
         "imageAlt": "Adgeminco team members on site"
       },
