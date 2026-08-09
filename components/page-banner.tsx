@@ -56,14 +56,41 @@ function FotoDelBanner({
   });
 
   return (
-    <picture>
-      <source media="(min-width: 640px)" srcSet={srcEscritorio} sizes="100vw" />
-      <img
-        {...propsMovil}
-        aria-hidden
-        className="absolute inset-0 h-full w-full object-cover object-center"
+    <>
+      {/* Esta foto es lo más grande de la pantalla y lo último en aparecer, así
+          que marca cuándo la página "se ve cargada". Sin este aviso el navegador
+          no se entera de que existe hasta que termina de leer el HTML. React
+          sube estas etiquetas al <head> solo. Va una por tamaño de pantalla,
+          para que cada dispositivo adelante únicamente su versión. */}
+      <link
+        rel="preload"
+        as="image"
+        media="(max-width: 639px)"
+        imageSrcSet={propsMovil.srcSet}
+        imageSizes={propsMovil.sizes}
+        fetchPriority="high"
       />
-    </picture>
+      <link
+        rel="preload"
+        as="image"
+        media="(min-width: 640px)"
+        imageSrcSet={srcEscritorio}
+        imageSizes="100vw"
+        fetchPriority="high"
+      />
+      <picture>
+        <source
+          media="(min-width: 640px)"
+          srcSet={srcEscritorio}
+          sizes="100vw"
+        />
+        <img
+          {...propsMovil}
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+      </picture>
+    </>
   );
 }
 

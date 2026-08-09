@@ -44,12 +44,19 @@ function OperationRow({
           inView ? "animate-panel-in" : "opacity-0"
         }`}
       >
+        {/* Cada logo se dibuja a 48px de alto, así que su ancho depende de su
+            propia proporción: el de Yanaquihua sale a 217px y el de Chalhuane a
+            105. Se calcula aquí en vez de poner un número fijo, porque con uno
+            solo los estrechos se descargaban al doble de lo necesario. Sin
+            `sizes` Next partía de logoW (unos 1000px) y el teléfono llegaba a
+            bajarse versiones de 3840px para pintarlas a 105. */}
         <Image
           src={assets.logo}
           alt={item.name}
           width={assets.logoW}
           height={assets.logoH}
           quality={90}
+          sizes={`${Math.min(230, Math.round((48 * assets.logoW) / assets.logoH))}px`}
           className="h-12 w-auto max-w-[230px] object-contain object-left"
         />
         <h3 className="mt-4 text-[22px] font-bold leading-tight text-brand-navy">

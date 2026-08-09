@@ -599,8 +599,12 @@
       "bannerTitle": "Mining Management",
       "bannerBadge": "Contact",
       "infoTitle": "Contact us",
-      "officeLabel": "Office",
+      "officeLabel": "Lima office",
       "officeValue": "C. Fermín Tanguis 145, La Victoria 15034, Lima – Perú",
+      "depotLabel": "Depot office",
+      "depotValue": "Calle 8, Mz. N1, Lote 1, Las Vertientes de la Tablada de Lurín, Villa El Salvador, Lima – Perú",
+      "arequipaLabel": "Arequipa office",
+      "arequipaValue": "Calle Londres 203, Urb. Santa Rosa, Mariano Melgar, Arequipa – Perú",
       "mailLabel": "Mail",
       "mailValue": "contact@adgeminco.com",
       "phoneLabel": "Phone",
@@ -612,8 +616,8 @@
       "fieldSubject": "Subject",
       "fieldMessage": "Message",
       "submit": "Send message",
-      "mapTitle": "Find us on Google Maps",
-      "mapDescription": "Our offices are located at C. Fermín Tanguis 145, La Victoria 15034, Lima – Perú",
+      "mapTitle": "Find us on Google Maps - Lima office",
+      "mapDescription": "Our office is located at C. Fermín Tanguis 145, La Victoria 15034, Lima – Perú",
       "body": "Placeholder content: contact details, offices and a form to reach Adgeminco will go here."
     }
   },
@@ -653,10 +657,18 @@
   "footer": {
     "description": "ADGEMINCO is an integrated mining services company providing specialized technical capabilities for the efficient, safe and continuous execution of mining operations.",
     "menuTitle": "Menu",
-    "officeTitle": "Office",
-    "officeLines": [
-      "Administrative office in the",
-      "district of La Victoria. Lima - Peru"
+    "offices": [
+      {
+        "title": "Lima office",
+        "lines": ["C. Fermín Tanguis 145,", "La Victoria 15034, Lima – Perú"]
+      },
+      {
+        "title": "Arequipa office",
+        "lines": [
+          "Calle Londres 203, Urb. Santa Rosa,",
+          "Mariano Melgar, Arequipa – Perú"
+        ]
+      }
     ],
     "phoneTitle": "Phone",
     "phoneLabel": "Main Office",

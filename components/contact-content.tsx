@@ -88,9 +88,14 @@ export function ContactContent() {
               </h2>
               <dl className="mt-5 space-y-4">
                 {[
+                  // Las tres oficinas van juntas y el correo cierra la lista.
                   [t("officeLabel"), t("officeValue")],
-                  [t("mailLabel"), t("mailValue")],
-                  [t("phoneLabel"), t("phoneValue")],
+                  [t("depotLabel"), t("depotValue")],
+                  [t("arequipaLabel"), t("arequipaValue")],
+                  // El correo y el celular no se muestran aquí. Ojo: mailValue
+                  // sigue haciendo falta, es la dirección a la que envía el
+                  // formulario de más abajo; no la borres de messages.
+                  // Para volver a mostrarlos, añade su línea a esta lista.
                 ].map(([label, value]) => (
                   <div key={label}>
                     <dt className="font-calibri text-[18px] font-bold text-brand-navy">

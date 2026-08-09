@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Alegreya_Sans_SC, Carlito } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/header";
@@ -23,11 +23,26 @@ const carlito = Carlito({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Adgeminco | Gerenciamiento en Minería",
-  description:
-    "Adgeminco es una compañía especialista en gerenciamiento de empresas mineras.",
-};
+/**
+ * Título del sitio. Sale de `hero.title`, que es lo que ya dice la portada:
+ * "Gestión Minera" en español y "Mining Management" en inglés. Antes era un
+ * texto fijo en español ("Gerenciamiento en Minería") que se les ponía igual a
+ * las páginas en inglés.
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "hero" });
+
+  return {
+    title: `Adgeminco | ${t("title")}`,
+    description:
+      "Adgeminco es una compañía especialista en gerenciamiento de empresas mineras.",
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

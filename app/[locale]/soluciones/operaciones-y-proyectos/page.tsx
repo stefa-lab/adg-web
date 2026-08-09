@@ -1,8 +1,17 @@
 import { use } from "react";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { metadataDeSeccion } from "@/lib/metadata";
 import { PageBanner } from "@/components/page-banner";
 import { ServicesOperations } from "@/components/services-operations";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return metadataDeSeccion((await params).locale, "pages.operations", "/soluciones/operaciones-y-proyectos");
+}
 
 export default function OperationsPage({
   params,

@@ -1,8 +1,17 @@
 import { use } from "react";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { metadataDeSeccion } from "@/lib/metadata";
 import { PageBanner } from "@/components/page-banner";
 import { AdgemincoServices } from "@/components/adgeminco-services";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return metadataDeSeccion((await params).locale, "pages.adgemincoServices", "/soluciones/servicios-adgeminco");
+}
 
 export default function AdgemincoServicesPage({
   params,

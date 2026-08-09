@@ -1,8 +1,17 @@
 import { use } from "react";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { metadataDeSeccion } from "@/lib/metadata";
 import { PageBanner } from "@/components/page-banner";
 import { EthicsContent } from "@/components/ethics-content";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return metadataDeSeccion((await params).locale, "pages.ethics", "/canal-etico");
+}
 
 export default function EthicsPage({
   params,

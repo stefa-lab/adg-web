@@ -27,10 +27,16 @@ const { props: { srcSet: portadaEscritorio, sizes: sizesEscritorio } } =
 const { props: portadaMovil } = getImageProps({
   alt: "",
   quality: 80,
-  sizes: "180vw",
+  // Por debajo de 640 la franja tiene alto fijo (506px) y `object-cover` dibuja
+  // la foto desbordada por los lados para llenarlo, siempre con el mismo ancho:
+  // 506 × (2539/2843) = 452px, sin importar la pantalla. Pedir ese número exacto
+  // en vez de estimarlo con vw evita bajar un archivo del doble de lo necesario.
+  sizes: "(min-width: 640px) 100vw, 460px",
   src: "/images/home/hero-cover-movil.jpg",
-  width: 1200,
-  height: 1024,
+  // Medidas reales del archivo: fijan la proporción con la que se generan los
+  // tamaños. Antes decían 1200x1024, que no era la del archivo.
+  width: 2539,
+  height: 2843,
 });
 
 // `slug` matches the anchor id of that company's block on the services page.
@@ -77,6 +83,26 @@ export function Hero() {
           (por eso el bottom); de sm en adelante cubre toda la sección y la
           tarjeta la monta por la mitad. Con <picture> el navegador descarga
           solo la versión que corresponde a su pantalla. */}
+      {/* La portada es lo más grande de la pantalla y marca cuándo la página se
+          ve cargada. Sin este aviso el navegador no la descubre hasta terminar
+          de leer el HTML. Una etiqueta por tamaño de pantalla, para que cada
+          dispositivo adelante solo su versión. */}
+      <link
+        rel="preload"
+        as="image"
+        media="(max-width: 639px)"
+        imageSrcSet={portadaMovil.srcSet}
+        imageSizes={portadaMovil.sizes}
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        media="(min-width: 640px)"
+        imageSrcSet={portadaEscritorio}
+        imageSizes={sizesEscritorio}
+        fetchPriority="high"
+      />
       <div className="absolute inset-x-0 bottom-[67px] top-0 bg-brand-navy sm:bottom-0">
         <picture>
             <source
@@ -153,12 +179,17 @@ export function Hero() {
                 <div className="flex h-[74px] w-[140px] items-center justify-center lg:h-[100px] lg:w-[200px]">
                   {/* Gris por defecto en escritorio; en táctil no hay hover, así
                       que teléfonos y tablets muestran el de color directamente. */}
+                  {/* El logo nunca se dibuja más ancho que su caja: 140px en
+                      celular, 200px en escritorio. Sin `sizes` Next generaba el
+                      srcset a partir de width={1334} y el teléfono se bajaba la
+                      versión de 3840px para pintarla a 140. */}
                   <Image
                     src={projectLogos[index].gray}
                     alt={project.name}
                     width={1334}
                     height={461}
                     quality={90}
+                    sizes="(min-width: 1024px) 200px, 140px"
                     className="hidden h-full w-full object-contain lg:block lg:group-hover:hidden"
                   />
                   <Image
@@ -167,6 +198,7 @@ export function Hero() {
                     width={1334}
                     height={461}
                     quality={90}
+                    sizes="(min-width: 1024px) 200px, 140px"
                     className="h-full w-full object-contain lg:hidden lg:group-hover:block"
                   />
                 </div>

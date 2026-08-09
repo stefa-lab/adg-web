@@ -201,7 +201,9 @@ export function Header() {
               alt="ADGEMINCO"
               width={4224}
               height={656}
-              sizes="180px"
+              // A 20px de alto y con esta proporción el logo mide 129px de
+              // ancho. Decía 180 y por eso se bajaba el archivo de 640.
+              sizes="130px"
               quality={90}
               className="h-5 w-auto object-contain"
             />

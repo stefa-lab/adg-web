@@ -1,10 +1,19 @@
 import { use } from "react";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { metadataDeSeccion } from "@/lib/metadata";
 import { PageBanner } from "@/components/page-banner";
 import { TalentContent } from "@/components/talent-content";
-import { TalentJobs } from "@/components/talent-jobs";
-import { AREAS, LOCATIONS, UNITS, getJobs } from "@/lib/jobs";
+// import { TalentJobs } from "@/components/talent-jobs";  ← vuelve con Zoho
+// import { AREAS, LOCATIONS, UNITS, getJobs } from "@/lib/jobs";  ← vuelve con Zoho
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return metadataDeSeccion((await params).locale, "pages.talent", "/talento");
+}
 
 export default function TalentPage({
   params,
@@ -31,12 +40,18 @@ export default function TalentPage({
         badge={t("bannerBadge")}
       />
       <TalentContent />
-      <TalentJobs
-        jobs={getJobs()}
-        areas={AREAS}
-        locations={LOCATIONS}
-        units={UNITS}
-      />
+      {/* El buscador y el listado de convocatorias quedan fuera de la web
+          publicada. Las convocatorias de hoy son ejemplos escritos a mano para
+          la revisión interna, no ofertas reales. Vuelven cuando Zoho Recruit
+          esté conectado: basta con recuperar este bloque.
+
+          <TalentJobs
+            jobs={getJobs()}
+            areas={AREAS}
+            locations={LOCATIONS}
+            units={UNITS}
+          />
+      */}
     </>
   );
 }

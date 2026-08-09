@@ -224,7 +224,16 @@ export function SuppliersContent() {
                     solo, que es como mejor se lee. */}
                 {paragraph.split("\n").map((linea, j) => (
                   <span key={linea}>
-                    {j > 0 && <br className="hidden lg:inline" />}
+                    {j > 0 && (
+                      <>
+                        <br className="hidden lg:inline" />
+                        {/* El espacio va aparte del <br>: en celular el salto
+                            está oculto y sin esto las dos palabras quedaban
+                            pegadas ("comosocios"). En escritorio no molesta,
+                            porque un espacio al principio de renglón no se
+                            dibuja. */}{" "}
+                      </>
+                    )}
                     {linea}
                   </span>
                 ))}

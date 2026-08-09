@@ -119,26 +119,32 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Office + phone */}
+          {/* Oficinas. Es una lista para poder sumar otra (la de depósito, por
+              ejemplo) añadiéndola en messages, sin tocar este archivo. */}
           <div className="xl:shrink-0">
-            <h3 className="font-medium uppercase tracking-wide text-white" style={{ fontSize: '17px' }}>
-              {t("officeTitle")}
-            </h3>
-            <p className="font-calibri mt-3 text-[14px] font-light leading-snug text-white">
-              {t.raw("officeLines").map((line: string) => (
-                <span key={line} className="block whitespace-nowrap">
-                  {line}
-                </span>
-              ))}
-            </p>
+            {(t.raw("offices") as { title: string; lines: string[] }[]).map(
+              (oficina, i) => (
+                <div key={oficina.title} className={i > 0 ? "mt-8" : undefined}>
+                  <h3
+                    className="font-medium uppercase tracking-wide text-white"
+                    style={{ fontSize: "17px" }}
+                  >
+                    {oficina.title}
+                  </h3>
+                  <p className="font-calibri mt-3 text-[14px] font-light leading-snug text-white">
+                    {oficina.lines.map((line) => (
+                      <span key={line} className="block whitespace-nowrap">
+                        {line}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              ),
+            )}
 
-            <h3 className="mt-8 font-medium uppercase tracking-wide text-white" style={{ fontSize: '17px' }}>
-              {t("phoneTitle")}
-            </h3>
-            <p className="font-calibri mt-3 text-[14px] font-light leading-snug text-white">
-              <span className="block">{t("phoneLabel")}</span>
-              <span className="block">{t("phoneNumber")}</span>
-            </p>
+            {/* El bloque de teléfono queda fuera hasta que haya un número real.
+                Los textos siguen en messages (phoneTitle, phoneLabel y
+                phoneNumber): para devolverlo basta con recuperar este trozo. */}
           </div>
 
           {/* Write to us */}
@@ -203,7 +209,9 @@ export function SiteFooter() {
             alt="ADGEMINCO"
             width={4224}
             height={656}
-            sizes="140px"
+            // A 16px de alto y con esta proporción el logo mide 103px de ancho.
+            // Decía 140 y por eso el teléfono se bajaba el archivo de 640.
+            sizes="105px"
             quality={90}
             className="h-4 w-auto object-contain"
           />

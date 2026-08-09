@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Paquete listo para subir a cPanel. Se regenera con cada build, no va al repo.
+adgeminco-cpanel.zip
+deploy-cpanel/

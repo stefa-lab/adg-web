@@ -1,10 +1,19 @@
 import { use } from "react";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { metadataDeSeccion } from "@/lib/metadata";
 import { PageBanner } from "@/components/page-banner";
 import { AboutContent } from "@/components/about-content";
 import { AboutBelief } from "@/components/about-belief";
 import { AboutValues } from "@/components/about-values";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return metadataDeSeccion((await params).locale, "pages.about", "/adgeminco");
+}
 
 export default function AboutPage({
   params,
