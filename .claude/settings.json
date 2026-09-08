@@ -130,7 +130,14 @@
       "PowerShell(docker start adgeminco-dev)",
       "PowerShell(docker exec adgeminco-dev sh -c 'for r in \"\" es en es/adgeminco es/soluciones es/soluciones/servicios-adgeminco es/soluciones/operaciones-y-proyectos es/proveedores es/talento es/canal-etico es/contacto sitemap.xml robots.txt; do code=$\\(curl -s -o /dev/null -w \"%{http_code}\" -L --max-time 25 \"https://adgeminco.pe/$r\"\\); printf \"  %-42s %s\\\\n\" \"/$r\" \"$code\"; done')",
       "PowerShell(docker cp \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-ASUS-Documents-ADG-WEB\\\\ef449a74-ca0b-4d7b-81b2-dabcad2a26c7\\\\scratchpad\\\\vivo.sh\" adgeminco-dev:/tmp/vivo.sh)",
-      "PowerShell(docker exec adgeminco-dev sh /tmp/vivo.sh)"
+      "PowerShell(docker exec adgeminco-dev sh /tmp/vivo.sh)",
+      "PowerShell(docker cp \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-ASUS-Documents-ADG-WEB\\\\ef449a74-ca0b-4d7b-81b2-dabcad2a26c7\\\\scratchpad\\\\lento.sh\" adgeminco-dev:/tmp/lento.sh)",
+      "PowerShell(docker exec adgeminco-dev sh /tmp/lento.sh)",
+      "PowerShell(docker exec adgeminco-dev sh -c \"npm i playwright --no-save --prefix /tmp >/dev/null 2>&1 && /tmp/node_modules/.bin/playwright install --with-deps chromium >/dev/null 2>&1; echo listo\")",
+      "PowerShell(docker cp \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-ASUS-Documents-ADG-WEB\\\\ef449a74-ca0b-4d7b-81b2-dabcad2a26c7\\\\scratchpad\\\\calentar.js\" adgeminco-dev:/tmp/calentar.js)",
+      "PowerShell(docker exec adgeminco-dev node /tmp/calentar.js)",
+      "PowerShell(docker cp \"C:\\\\Users\\\\ASUS\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-ASUS-Documents-ADG-WEB\\\\ef449a74-ca0b-4d7b-81b2-dabcad2a26c7\\\\scratchpad\\\\calidades.sh\" adgeminco-dev:/tmp/calidades.sh)",
+      "PowerShell(docker exec adgeminco-dev sh /tmp/calidades.sh)"
     ],
     "additionalDirectories": [
       "c:\\Users\\ASUS\\Documents\\ADG WEB\\app\\[locale]\\servicios"

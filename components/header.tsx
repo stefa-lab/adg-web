@@ -34,6 +34,12 @@ export function Header() {
     width: 0,
   });
   const [isSticky, setIsSticky] = useState(false);
+
+  // La herramienta interna de firmas no lleva banner oscuro detrás, así que la
+  // cabecera transparente de texto blanco quedaría invisible. En esa página se
+  // muestra siempre la versión blanca, la misma que aparece al hacer scroll.
+  const sinBanner = pathname.startsWith("/firmas");
+  const cabeceraBlanca = isSticky || sinBanner;
   // One panel for the whole site; both headers only render a trigger.
   // Stable identity so the panel's scroll-lock effect doesn't re-run each render.
   const [menuOpen, setMenuOpen] = useState(false);
@@ -102,7 +108,12 @@ export function Header() {
   return (
     <>
       {/* Original header (absolute, transparent) */}
-      <header ref={headerRef} className="absolute inset-x-0 top-0 z-20 bg-transparent">
+      <header
+        ref={headerRef}
+        className={`absolute inset-x-0 top-0 z-20 bg-transparent ${
+          sinBanner ? "hidden" : ""
+        }`}
+      >
         <div className="mx-auto max-w-5xl px-6">
           <div className="flex items-center py-5 text-xs">
             {/* py/-my pair widens the tap area around the small logo without
@@ -190,7 +201,9 @@ export function Header() {
       {/* Sticky header (fixed, white background) */}
       <div
         className={`fixed inset-x-0 top-0 z-50 bg-white shadow-md transition-all duration-300 ${
-          isSticky ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"
+          cabeceraBlanca
+            ? "translate-y-0 opacity-100"
+            : "-translate-y-full opacity-0 pointer-events-none"
         }`}
       >
         <div className="mx-auto flex max-w-[1200px] items-center px-6 py-3">

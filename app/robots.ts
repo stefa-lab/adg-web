@@ -9,7 +9,9 @@ const SITIO = process.env.NEXT_PUBLIC_SITE_URL ?? "https://adgeminco.pe";
  */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/" },
+    // /firmas es la herramienta interna de firmas de correo: no tiene por
+    // qué salir en Google.
+    rules: { userAgent: "*", allow: "/", disallow: ["/es/firmas", "/en/firmas"] },
     sitemap: `${SITIO}/sitemap.xml`,
   };
 }

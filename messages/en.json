@@ -598,27 +598,33 @@
       "bannerOverline": "Specialists in",
       "bannerTitle": "Mining Management",
       "bannerBadge": "Contact",
-      "infoTitle": "Contact us",
-      "officeLabel": "Lima office",
-      "officeValue": "C. Fermín Tanguis 145, La Victoria 15034, Lima – Perú",
-      "depotLabel": "Depot office",
-      "depotValue": "Calle 8, Mz. N1, Lote 1, Las Vertientes de la Tablada de Lurín, Villa El Salvador, Lima – Perú",
-      "arequipaLabel": "Arequipa office",
-      "arequipaValue": "Calle Londres 203, Urb. Santa Rosa, Mariano Melgar, Arequipa – Perú",
-      "mailLabel": "Mail",
+      "titleTop": "Get in",
+      "titleBottom": "touch",
+      "intro": "If you have any questions, you are welcome to visit our offices.",
+      "brand": "Adgeminco",
+      "offices": [
+        {
+          "name": "Lima office",
+          "lines": ["C. Fermín Tanguis 145", "La Victoria 15034"],
+          "city": "Lima – Perú"
+        },
+        {
+          "name": "Depot office",
+          "lines": [
+            "Calle 8, Mz. N1, Lote 1",
+            "Las Vertientes de la Tablada de Lurín, Villa El Salvador"
+          ],
+          "city": "Lima – Perú"
+        },
+        {
+          "name": "Arequipa office",
+          "lines": ["Calle Londres 203", "Urb. Santa Rosa, Mariano Melgar"],
+          "city": "Arequipa – Perú"
+        }
+      ],
       "mailValue": "contact@adgeminco.com",
-      "phoneLabel": "Phone",
-      "phoneValue": "+51 123 456 789",
-      "formTitle": "Send us a message",
-      "fieldName": "First and Last Name",
-      "fieldEmail": "Email",
-      "fieldPhone": "Phone",
-      "fieldSubject": "Subject",
-      "fieldMessage": "Message",
-      "submit": "Send message",
       "mapTitle": "Find us on Google Maps - Lima office",
-      "mapDescription": "Our office is located at C. Fermín Tanguis 145, La Victoria 15034, Lima – Perú",
-      "body": "Placeholder content: contact details, offices and a form to reach Adgeminco will go here."
+      "mapDescription": "Our office is located at C. Fermín Tanguis 145, La Victoria 15034, Lima – Perú"
     }
   },
   "stats": {
@@ -678,6 +684,82 @@
     "writePlaceholder": "Write your comments",
     "terms": "Terms & Conditions",
     "privacy": "Privacy Policy",
+    "signatures": "Signature generator",
     "rights": "All rights reserved."
+  },
+  "legal": {
+    "updated": "Last updated: 7 September 2026",
+    "close": "Close",
+    "draftNote": "Draft pending legal review.",
+    "privacy": {
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "heading": "How we use it",
+          "paragraphs": [
+            "To handle your enquiry, comment, suggestion, complaint or report; to assess supplier proposals; and to carry out our recruitment processes.",
+            "We do not use your data for advertising, nor do we pass it to third parties for commercial purposes."
+          ]
+        },
+        {
+          "heading": "This site does not store your data",
+          "paragraphs": [
+            "The website has no database and does not log visits. The forms open your own email program with the message already drafted, so you send the information from your own account and it reaches our inboxes directly."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms and Conditions",
+      "sections": [
+        {
+          "heading": "Intellectual property",
+          "paragraphs": [
+            "The information published is for information purposes. The texts, images, logos and other content on this site belong to Adgeminco. They may not be reproduced or used without prior consent."
+          ]
+        }
+      ]
+    }
+  },
+  "signature": {
+    "gateTitle": "Internal access",
+    "gateLabel": "Password",
+    "gateHint": "For Adgeminco staff only.",
+    "gateButton": "Enter",
+    "gateError": "Incorrect password.",
+    "title": "Signature generator",
+    "intro": "Fill in your details and you will get your signature ready to paste into your email. The company details are already set.",
+    "fieldName": "Full name",
+    "nameHint": "One first name and one or two surnames.",
+    "fieldRole": "Job title",
+    "fieldEmail": "Email",
+    "namePlaceholder": "Carlos Ramírez Vega",
+    "rolePlaceholder": "Operations Manager",
+    "previewTitle": "Preview",
+    "copy": "Copy signature",
+    "copied": "Signature copied",
+    "copyError": "Could not copy. Select the signature above with your mouse and copy it with Ctrl + C.",
+    
+    
+    
+    
+    "howTitle": "How to add it to your email",
+    "howWeb": [
+      "Outlook in the browser:",
+      "Open your mailbox and click the Settings gear, top right.",
+      "In that window's search box type “signature” and choose Email signature.",
+      "Click New signature and give it a name, for example Adgeminco.",
+      "Click inside the large box and paste with Ctrl + V.",
+      "Further down, under Select default signatures, choose your signature in both lists: new messages and replies.",
+      "Click Save."
+    ],
+    "howDesktop": [
+      "Outlook installed on your computer:",
+      "File menu, then Options and Mail.",
+      "Click the Signatures button and then New.",
+      "Give it a name, paste the signature with Ctrl + V and confirm."
+    ],
+    "howTip": "If the colours or the logo are lost when pasting, paste with Ctrl + Shift + V.",
+    "restart": "Generate another signature"
   }
 }

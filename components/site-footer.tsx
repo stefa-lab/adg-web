@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { LegalPanel } from "@/components/legal-panel";
 
 const footerNav = [
   { href: "/adgeminco", key: "about" },
@@ -20,6 +21,8 @@ export function SiteFooter() {
   // Same address shown on the contact page, so it only lives in one place.
   const tContact = useTranslations("pages.contact");
   const [comment, setComment] = useState("");
+  // Qué documento legal está abierto, o null si no hay ninguno.
+  const [legal, setLegal] = useState<"privacy" | "terms" | null>(null);
 
   // No mail server yet: hand the comment to the visitor's own email app,
   // already addressed. Same approach as the contact form.
@@ -197,26 +200,44 @@ export function SiteFooter() {
       <div className="bg-white">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-6">
           <div className="font-calibri flex gap-10 text-[14px] text-brand-navy">
-            <a href="#" className="py-2.5 transition-colors hover:text-[#2F6FB8] lg:py-0">
+            <button
+              type="button"
+              onClick={() => setLegal("terms")}
+              className="cursor-pointer py-2.5 text-left transition-colors hover:text-[#2F6FB8] lg:py-0"
+            >
               {t("terms")}
-            </a>
-            <a href="#" className="py-2.5 transition-colors hover:text-[#2F6FB8] lg:py-0">
+            </button>
+            <button
+              type="button"
+              onClick={() => setLegal("privacy")}
+              className="cursor-pointer py-2.5 text-left transition-colors hover:text-[#2F6FB8] lg:py-0"
+            >
               {t("privacy")}
-            </a>
+            </button>
           </div>
-          <Image
-            src="/images/logo/adgeminco-logo-navy.png"
-            alt="ADGEMINCO"
-            width={4224}
-            height={656}
-            // A 16px de alto y con esta proporción el logo mide 103px de ancho.
-            // Decía 140 y por eso el teléfono se bajaba el archivo de 640.
-            sizes="105px"
-            quality={90}
-            className="h-4 w-auto object-contain"
-          />
+          {/* Puerta a la herramienta interna de firmas. Sin rótulo: quien
+              tiene que llegar ya sabe que está aquí. */}
+          <Link
+            href="/firmas"
+            aria-label={t("signatures")}
+            title={t("signatures")}
+            className="shrink-0 opacity-100 transition-opacity hover:opacity-60"
+          >
+            <Image
+              src="/images/logo/adgeminco-logo-navy.png"
+              alt="ADGEMINCO"
+              width={4224}
+              height={656}
+              // A 16px de alto y con esta proporción el logo mide 103px de ancho.
+              sizes="105px"
+              quality={90}
+              className="h-4 w-auto object-contain"
+            />
+          </Link>
         </div>
       </div>
+      <LegalPanel documento={legal} onClose={() => setLegal(null)} />
+
     </footer>
   );
 }

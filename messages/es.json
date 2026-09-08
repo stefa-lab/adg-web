@@ -598,27 +598,33 @@
       "bannerOverline": "Especialistas en",
       "bannerTitle": "Gestión Minera",
       "bannerBadge": "Contacto",
-      "infoTitle": "Contáctanos",
-      "officeLabel": "Oficina Lima",
-      "officeValue": "C. Fermín Tanguis 145, La Victoria 15034, Lima – Perú",
-      "depotLabel": "Oficina de depósito",
-      "depotValue": "Calle 8, Mz. N1, Lote 1, Las Vertientes de la Tablada de Lurín, Villa El Salvador, Lima – Perú",
-      "arequipaLabel": "Oficina Arequipa",
-      "arequipaValue": "Calle Londres 203, Urb. Santa Rosa, Mariano Melgar, Arequipa – Perú",
-      "mailLabel": "Mail",
+      "titleTop": "Ponte en",
+      "titleBottom": "contacto",
+      "intro": "Si tienes alguna consulta, pueden acercarse a nuestras oficinas.",
+      "brand": "Adgeminco",
+      "offices": [
+        {
+          "name": "Oficina Lima",
+          "lines": ["C. Fermín Tanguis 145", "La Victoria 15034"],
+          "city": "Lima – Perú"
+        },
+        {
+          "name": "Oficina de depósito",
+          "lines": [
+            "Calle 8, Mz. N1, Lote 1",
+            "Las Vertientes de la Tablada de Lurín, Villa El Salvador"
+          ],
+          "city": "Lima – Perú"
+        },
+        {
+          "name": "Oficina Arequipa",
+          "lines": ["Calle Londres 203", "Urb. Santa Rosa, Mariano Melgar"],
+          "city": "Arequipa – Perú"
+        }
+      ],
       "mailValue": "contact@adgeminco.com",
-      "phoneLabel": "Celular",
-      "phoneValue": "+51 123 456 789",
-      "formTitle": "Envíanos un mensaje",
-      "fieldName": "Nombre y Apellido",
-      "fieldEmail": "Email",
-      "fieldPhone": "Celular",
-      "fieldSubject": "Asunto",
-      "fieldMessage": "Mensaje",
-      "submit": "Enviar mensaje",
       "mapTitle": "Encuéntranos en Google Maps - Oficina Lima",
-      "mapDescription": "Nuestra oficina está ubicada en C. Fermín Tanguis 145, La Victoria 15034, Lima – Perú",
-      "body": "Contenido de ejemplo: aquí irán los datos de contacto, oficinas y un formulario para comunicarse con Adgeminco."
+      "mapDescription": "Nuestra oficina está ubicada en C. Fermín Tanguis 145, La Victoria 15034, Lima – Perú"
     }
   },
   "stats": {
@@ -678,6 +684,82 @@
     "writePlaceholder": "Escribe tus comentarios",
     "terms": "Términos y Condiciones",
     "privacy": "Política de Privacidad",
+    "signatures": "Generador de firmas",
     "rights": "Todos los derechos reservados."
+  },
+  "legal": {
+    "updated": "Última actualización: 7 de septiembre de 2026",
+    "close": "Cerrar",
+    "draftNote": "Borrador pendiente de revisión legal.",
+    "privacy": {
+      "title": "Política de Privacidad",
+      "sections": [
+        {
+          "heading": "Para qué los usamos",
+          "paragraphs": [
+            "Para atender su consulta, comentario, sugerencia, reclamo o denuncia; para evaluar propuestas de proveedores; y para llevar adelante los procesos de selección de personal.",
+            "No usamos sus datos para publicidad ni los cedemos a terceros con fines comerciales."
+          ]
+        },
+        {
+          "heading": "Este sitio no almacena sus datos",
+          "paragraphs": [
+            "El sitio web no cuenta con base de datos ni registra visitas. Los formularios abren su propio programa de correo con el mensaje ya redactado, de modo que usted envía la información desde su cuenta y esta llega directamente a nuestros buzones."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Términos y Condiciones",
+      "sections": [
+        {
+          "heading": "Propiedad intelectual",
+          "paragraphs": [
+            "La información publicada tiene fines informativos. Los textos, imágenes, logotipos y demás contenidos de este sitio pertenecen a Adgeminco. No está permitida su reproducción o uso sin consentimiento previo."
+          ]
+        }
+      ]
+    }
+  },
+  "signature": {
+    "gateTitle": "Acceso interno",
+    "gateLabel": "Contraseña",
+    "gateHint": "Uso exclusivo del personal de Adgeminco.",
+    "gateButton": "Entrar",
+    "gateError": "Contraseña incorrecta.",
+    "title": "Generador de firmas",
+    "intro": "Complete sus datos y obtendrá su firma lista para pegar en el correo. Los datos de la empresa ya están puestos.",
+    "fieldName": "Nombre y apellidos",
+    "nameHint": "Un nombre y uno o dos apellidos.",
+    "fieldRole": "Cargo",
+    "fieldEmail": "Correo",
+    "namePlaceholder": "Carlos Ramírez Vega",
+    "rolePlaceholder": "Jefe de Operaciones",
+    "previewTitle": "Vista previa",
+    "copy": "Copiar firma",
+    "copied": "Firma copiada",
+    "copyError": "No se pudo copiar. Seleccione la firma de arriba con el ratón y cópiela con Ctrl + C.",
+    
+    
+    
+    
+    "howTitle": "Cómo ponerla en su correo",
+    "howWeb": [
+      "Outlook en el navegador:",
+      "Abra su correo y pulse el engranaje de Configuración, arriba a la derecha.",
+      "En el buscador de esa ventana escriba «firma» y elija Firma de correo electrónico.",
+      "Pulse Nueva firma y póngale un nombre, por ejemplo Adgeminco.",
+      "Haga clic dentro del recuadro grande y pegue con Ctrl + V.",
+      "Más abajo, donde dice Seleccionar firmas predeterminadas, elija su firma en las dos listas: la de mensajes nuevos y la de respuestas.",
+      "Pulse Guardar."
+    ],
+    "howDesktop": [
+      "Outlook instalado en la computadora:",
+      "Menú Archivo, luego Opciones y Correo.",
+      "Pulse el botón Firmas y después Nueva.",
+      "Póngale un nombre, pegue la firma con Ctrl + V y acepte."
+    ],
+    "howTip": "Si al pegar se pierden los colores o el logo, pegue con Ctrl + Shift + V.",
+    "restart": "Generar otra firma"
   }
 }
